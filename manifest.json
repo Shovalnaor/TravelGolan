@@ -1,0 +1,17 @@
+{
+  "name": "גולן בדצמבר — אל-רום 9–11.12",
+  "short_name": "גולן",
+  "description": "מתכנן חופשה ברמת הגולן בחורף: 69 מקומות מאומתים, מסלול כפול לפי מזג אוויר, מפה ומיקום חי.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F5F0",
+  "theme_color": "#16382C",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    {"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icon.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
