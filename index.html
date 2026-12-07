@@ -82,11 +82,11 @@ tailwind.config = {
           <span class="bg-ember-500/90 text-ink-900 font-bold px-2 py-0.5 rounded-full">גל קור · ייתכן שלג</span>
         </div>
         <h1 class="text-base sm:text-2xl font-extrabold tracking-tight leading-tight">הגולן בדצמבר — תכנון לפי מזג אוויר אמיתי</h1>
-        <p class="hidden sm:block text-frost-300 text-[11px] sm:text-sm mt-0.5">62 מקומות מאומתים · מסלול דו-מסלולי לכל יום (יבש / גשום) · הכל ממוין לפי מרחק מאל-רום</p>
+        <p class="hidden sm:block text-frost-300 text-[11px] sm:text-sm mt-0.5">65 מקומות מאומתים · מסלול דו-מסלולי לכל יום (יבש / גשום) · הכל ממוין לפי מרחק מאל-רום</p>
       </div>
       <nav class="hidden md:flex flex-wrap gap-1.5">
         <button onclick="go('brief')"  id="nav-brief"  class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🌦️ בריפינג חורף</button>
-        <button onclick="go('explore')" id="nav-explore" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🔍 סייר (<span id="cnt-all">62</span>)</button>
+        <button onclick="go('explore')" id="nav-explore" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🔍 סייר (<span id="cnt-all">65</span>)</button>
         <button onclick="go('map')"   id="nav-map"   class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🗺️ מפה</button>
         <button onclick="go('plan')"  id="nav-plan"  class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">📅 לו״ז <span id="cnt-plan" class="bg-ember-400 text-ink-900 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span></button>
         <button onclick="go('pack')"  id="nav-pack"  class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🎒 ציוד <span id="cnt-pack" class="bg-white/20 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0/14</span></button>
@@ -187,7 +187,7 @@ tailwind.config = {
       <div class="card rounded-2xl p-5 border-r-4 border-r-rose-500">
         <h3 class="font-extrabold text-ink-900">⚠️ מאגר בנטל (המים החמים) — לא בטיול הזה</h3>
         <p class="text-sm text-slate-700 mt-2">זה האטרקציה שהאינסטגרם של הגולן אוהב, אבל נכון להיום היא לא מתאימה לכם: הזרימה החמה <strong>אינה קבועה</strong> (לפעמים חמה, לפעמים קרה, לפעמים אין כלל), השטח פרטי, יש שילוט שהמים אינם ראויים לרחצה — והחשוב: קיימת הודעה על עבודות עפר שפגעו באזור המדרגה והמפלונים, עם המלצה להימנע מביקור עד הודעה חדשה.</p>
-        <p class="text-[12px] text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-2.5 mt-2.5"><strong>השורה התחתונה:</strong> מים בטמפרטורה לא ידועה, קרקעית לא מוכרת וקור של 5 מעלות בחוץ — לא עם תינוקת בת שנה. אם בכל זאת מתחשק מים חמים, זה אירוע להורה אחד ביום חמישי, ורק לאחר אימות טלפוני.</p>
+        <p class="text-[12px] text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-2.5 mt-2.5"><strong>השורה התחתונה:</strong> הוספתי אותו לסייר ולמפה כדי שתוכלו לראות את הפרטים — מסומן באדום. מים בטמפרטורה לא ידועה, קרקעית לא מוכרת וקור של 5 מעלות בחוץ — לא עם תינוקת בת שנה. אם בכל זאת מתחשק מים חמים, זה אירוע להורה אחד ביום חמישי, ורק לאחר אימות טלפוני.</p>
       </div>
     </div>
   </div>
@@ -198,9 +198,9 @@ tailwind.config = {
 
   <!-- distance strip -->
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
-    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">עד 10 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">אודם · מרום גולן · בנטל</span></div><span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs">12</span></div></div>
-    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">11–25 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">עין זיוון · אורטל · שעל · סער</span></div><span class="px-2.5 py-1 rounded-xl bg-teal-100 text-teal-800 font-extrabold text-xs">26</span></div></div>
-    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">26–40 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">מג׳דל שמס · חרמון · קצרין</span></div><span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs">14</span></div></div>
+    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">עד 10 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">אודם · מרום גולן · בנטל</span></div><span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs">13</span></div></div>
+    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">11–25 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">מסעדה · עין זיוון · אורטל · סער</span></div><span class="px-2.5 py-1 rounded-xl bg-teal-100 text-teal-800 font-extrabold text-xs">27</span></div></div>
+    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">26–40 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">מג׳דל שמס · חרמון · קצרין</span></div><span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs">15</span></div></div>
     <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">41–70 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">רמות · כנף · דרום הגולן</span></div><span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs">10</span></div></div>
   </div>
 
@@ -275,7 +275,7 @@ tailwind.config = {
   </div>
 
   <div class="flex items-center justify-between">
-    <h2 class="text-sm font-extrabold text-slate-700">מציג <span id="cnt-vis" class="text-ink-900">62</span> מקומות</h2>
+    <h2 class="text-sm font-extrabold text-slate-700">מציג <span id="cnt-vis" class="text-ink-900">65</span> מקומות</h2>
     <span class="text-[11px] text-slate-500">ממוין לפי מרחק נסיעה</span>
   </div>
 
@@ -288,7 +288,7 @@ tailwind.config = {
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <h2 class="text-lg font-extrabold text-ink-900">מפת כל המקומות</h2>
-        <p class="text-[12px] sm:text-sm text-slate-500 mt-0.5">62 נקודות + בסיס הלינה באל-רום. המפה מכבדת את הסינון שבחרתם בסייר.</p>
+        <p class="text-[12px] sm:text-sm text-slate-500 mt-0.5">65 נקודות + בסיס הלינה באל-רום. המפה מכבדת את הסינון שבחרתם בסייר.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <button id="btn-geo" onclick="locateMe()" class="act-btn px-4 bg-ink-800 active:bg-ink-600 text-white font-bold rounded-xl text-[12px]">📍 המיקום שלי</button>
@@ -659,13 +659,13 @@ const P = [
  baby_t:'פיצה היא המנה הכי ידידותית לבת שנה שיש. שולחן בשעה מוקדמת ונגמר העניין.',
  src:'תיירות גולן · טריפאדוויזר · Rest'},
 
-{id:'norden',name:'NORDEN',loc:'קיבוץ מרום גולן',cat:'food',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'full',kosher:null,baby:'ok',stroller:true,
- hours:'לבדוק לפני',fri:true,eve:true,
- tag:'האופציה הצעירה של מרום גולן',
- why:'מסעדה צעירה ותוססת במרום גולן — מופיעה לצד הבוקרים ולפיצהל׳ה כאחת מאפשרויות הקולינריה בקיבוץ.',
- winter:'אלטרנטיבה קרובה אם הבוקרים מלא או סגור בשל מזג אוויר.',
- baby_t:'שווה שיחת טלפון לבדוק עומס וכיסא תינוק לפני שנוסעים.',
- src:'תיירות גולן'},
+{id:'norden',name:'NORDEN — נקניקיות ובירה בייצור עצמי',loc:'קיבוץ מרום גולן',cat:'food',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'ב׳–ה׳ 18:00–22:00 · ו׳–ש׳ 12:00–16:00 (מקורות שונים עד 18:00) · לאמת',fri:true,eve:true,phone:'052-324-6622',
+ tag:'⭐ מזללת בשרים ומבשלת בירה — חם בפנים',
+ why:'מסעדת אוכל רחוב של דאשה ואביב, זוג צעיר ממרום גולן, שמייצרים בעצמם בירה, נקניקיות ובשרים מעושנים. שלוש בירות לאגר שנקראות על שם עונות השנה כפי שהן בגולן, לצד בירת חיטה ו-IPA. טווח מחירים 20–165 ₪ למנה.',
+ winter:'הביקורות מציינות במפורש "היה נעים וחם בפנים" — וזה בדיוק הקריטריון שלכם לדצמבר. 8 דקות מאל-רום, ופתוח בערב באמצע השבוע, מה שנדיר באזור בחורף.',
+ baby_t:'יש שניצל וצ׳יפס לילדים ומגש טעימות לשיתוף. בשישי-שבת הם פתוחים בצהריים — שעה הרבה יותר נוחה איתה מאשר 20:00.',
+ src:'גלובס · כלכליסט · Rest · איפה אוכלים'},
 
 {id:'parchonit',name:'פרחונית',loc:'קיבוץ מרום גולן',cat:'cafe',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'full',kosher:null,baby:'great',stroller:true,
  hours:'א׳–ה׳ 8:00–14:00 · ו׳ עד 13:00 · שבת סגור',fri:true,eve:false,
@@ -1101,7 +1101,31 @@ const P = [
  why:'כפר אמנים עם גלריות וסדנאות: אומן גלריה, סדנאות יצירה ואירועים. מופיע בלוח האירועים של תיירות גולן גם בחורף.',
  winter:'גלריות וסדנאות הן תוכנית גשם קלאסית. 55 דקות זה הרבה — רק אם אתם עושים ממילא יום במרכז הגולן.',
  baby_t:'גלריות עם חפצים שבירים דורשות שתי ידיים. סדנה שבה אתם יוצרים עובדת טוב יותר.',
- src:'תיירות גולן'}
+ src:'תיירות גולן'},
+// ===== ADDED: round 3 =====
+{id:'bula',name:'בולה בייקרי',loc:'קצרין · קצרין העתיקה',cat:'cafe',lat:32.9975,lng:35.6950,geo:'A',km:21.4,drive:32,indoor:'partial',kosher:true,baby:'great',stroller:true,
+ hours:'לבדוק לפני — עגלה, שעות משתנות',fri:true,eve:false,insta:true,
+ tag:'עגלת קפה כשרה בין שרידי בית כנסת תלמודי',
+ why:'עגלת קפה וקונדיטוריה כשרה שיושבת בקצה הכפר התלמודי בקצרין, מוקפת בשרידים העתיקים של בית הכנסת התלמודי. בתפריט מאפים מתוקים ומלוחים, פוקאצ׳ה וסלטים. העגלה נבנתה בידי הזוג שמפעיל אותה, והשם "בולה" הוא הכינוי של הבת שלהם — ובפולנית גם לחמנייה קטנה.',
+ winter:'עגלה, כלומר הישיבה בחוץ. המיקום בין האבנים העתיקות הוא מה שעושה אותה — וזה בדיוק מה שלא נעים בגשם. 32 דקות נסיעה, אז רק כחלק מיום בקצרין.',
+ baby_t:'מרחב פתוח בין שרידים — יפה, אבל אבנים לא יציבות ואין איפה להתחמם. ביום בהיר בלבד.',
+ src:'שישי בגולן · TikTok'},
+
+{id:'masade-knafeh',name:'הכנאפה של מסעדה (ממתקי מסעדה / אבו זיד)',loc:'מסעדה · הכביש הראשי (98)',cat:'food',lat:33.2280,lng:35.7580,geo:'A',km:5.5,drive:12,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'ממתקי מסעדה: מופיע כפתוח עד 21:00 · לאמת',fri:true,eve:true,insta:true,phone:'04-687-1515',
+ tag:'⭐ הכנאפה הקרובה אליכם — 12 דק׳, לא 21',
+ why:'בכפר הדרוזי מסעדה, על הכביש הראשי (כביש 98), יש אשכול כנאפיות ותיקות. בסקירה שבחנה את כל הכנאפיות בכפר, <strong>ממתקי אבו זיד</strong> קיבלו את הציון המלא ו<strong>ממתקי מסעדה (אבו ג׳בל)</strong> מעט פחות — שניהם מתוארים כקלאסיקה של צפון רמת הגולן. מדריכי טיולים שולחים לכנאפה כאן אחרי ארוחה במסעדת נידאל או ביטלס שבאותו כפר.',
+ winter:'זו התגלית המעשית: מסעדה היא 12 דקות מאל-רום — חצי מהדרך למג׳דל שמס. כנאפה חמה בערב חורפי בלי לנסוע 20 דקות לכל כיוון.',
+ baby_t:'חנות ממתקים קטנה וחמה, נכנסים ויוצאים. אם אתם ממילא בבריכת רם (13 דק׳) — זה אותו כפר.',
+ src:'בלוג הכנאפה של ארנון · OUTPANEL · נטע מטיילת'},
+
+{id:'bental-pool',name:'מאגר בנטל — המים החמים',loc:'ליד מרום גולן',cat:'nature',lat:33.1450,lng:35.7920,geo:'A',km:4.3,drive:6,indoor:'none',kosher:null,baby:'evening',stroller:false,
+ hours:'ללא שעות · חינם · הזרימה אינה קבועה',fri:true,eve:false,insta:true,
+ tag:'🚩 הכוכב של הריאלס — ולא בטיול הזה',
+ why:'מאגר מים בצפון הרמה שאליו מוזרם מים מצינור גיאותרמי שמקורו בקידוחים באזור עמק החולה, ובזמנים מסוימים מגיע לכ-40 מעלות ויוצר בריכות שכשוך קטנות. הכניסה חינם והמקום הפך לאטרקציה מצולמת מאוד.',
+ winter:'⚠️ אני משאיר אותו כאן כדי שתדעו מה המצב, לא כהמלצה. שלוש בעיות: <strong>הצינור אינו פועל באופן קבוע</strong> — לפעמים חמים, לפעמים קרים, לפעמים אין זרימה כלל; <strong>השטח פרטי ויש שילוט שהמים אינם ראויים לרחצה</strong>, והרחצה באחריות המטייל; וקיימת הודעה על עבודות עפר שפגעו באזור המדרגה והמפלונים, עם המלצה להימנע מביקור עד הודעה חדשה.',
+ baby_t:'🚫 לא עם בת שנה. מים בטמפרטורה לא ידועה, קרקעית לא מוכרת, אין מלתחות, ו-5 מעלות בחוץ בדרך חזרה לרכב. אם בכל זאת — זה אירוע של הורה אחד, אחרי אימות באותו יום.',
+ src:'מדרשת הגולן · familytrips · 13TV'}
 ];
 
 const PACK = [
@@ -1200,7 +1224,7 @@ function render(){
 
   document.getElementById('cnt-vis').textContent=list.length;
   const g=document.getElementById('grid');
-  if(!list.length){ g.innerHTML=`<div class="col-span-full card rounded-2xl p-8 text-center"><p class="font-bold text-slate-700">אין התאמות לסינון הזה.</p><button onclick="resetF()" class="mt-3 px-4 py-2 bg-ink-800 text-white rounded-xl text-sm font-bold">הצג את כל 62 המקומות</button></div>`; return; }
+  if(!list.length){ g.innerHTML=`<div class="col-span-full card rounded-2xl p-8 text-center"><p class="font-bold text-slate-700">אין התאמות לסינון הזה.</p><button onclick="resetF()" class="mt-3 px-4 py-2 bg-ink-800 text-white rounded-xl text-sm font-bold">הצג את כל 65 המקומות</button></div>`; return; }
 
   if(mapReady) drawMarkers();
   g.innerHTML=list.map(p=>{
