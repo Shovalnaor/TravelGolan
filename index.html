@@ -1,169 +1,1623 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="scroll-smooth">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5" />
-<title>גולן בדצמבר · אל-רום 9–11.12</title>
-<meta name="description" content="מתכנן חופשה ברמת הגולן בדצמבר — 69 מקומות מאומתים, מסלול כפול לפי מזג אוויר, מפה ומיקום חי." />
-<meta name="theme-color" content="#16382C" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="גולן" />
-<link rel="manifest" href="manifest.json" />
-<link rel="apple-touch-icon" href="icon.png" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#131c2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="גולן בדצמבר" />
+  <meta name="format-detection" content="telephone=yes" />
+<title>גולן בדצמבר 2026 | אל-רום · רביעי–שישי 9–11.12</title>
+<script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css" />
-<link rel="stylesheet" href="styles.css" />
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['Heebo','sans-serif'] },
+    colors: {
+      ink:   { 900:'#0b1220', 800:'#131c2e', 700:'#1d283f', 600:'#2a3752' },
+      frost: { 50:'#f1f6fb', 100:'#dceaf6', 300:'#9cc5e4', 500:'#3f7fb0', 700:'#235c85' },
+      ember: { 400:'#f2a64a', 500:'#dd8b2c', 600:'#b96d19' }
+    }
+  }}
+}
+</script>
+<style>
+  html{-webkit-text-size-adjust:100%}
+  *{-webkit-tap-highlight-color:transparent}
+  body{font-family:'Heebo',sans-serif;background:#eef3f8;color:#0f172a;overflow-x:hidden;
+       padding-bottom:calc(5.5rem + env(safe-area-inset-bottom))}
+  @media(min-width:768px){body{padding-bottom:2.5rem}}
+  /* iOS Safari מגדיל את העמוד אם שדה קלט קטן מ-16px */
+  input,select,textarea{font-size:16px !important}
+  select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#64748b 50%),linear-gradient(135deg,#64748b 50%,transparent 50%);background-position:calc(0% + 14px) calc(50% + 2px),calc(0% + 19px) calc(50% + 2px);background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-left:30px}
+  /* יעדי נגיעה לפי ההנחיות של אפל */
+  .catb{min-height:42px}
+  select,input[type=text]{min-height:46px}
+  .act-btn{min-height:46px;display:flex;align-items:center;justify-content:center}
+  .mini-btn{min-width:40px;min-height:40px;display:inline-flex;align-items:center;justify-content:center}
+  .mnav{min-height:48px;min-width:48px}
+  .chk{width:22px;height:22px}
+  details>summary{min-height:42px;display:flex;align-items:center;gap:.25rem}
+  .tap{min-height:40px;display:inline-flex;align-items:center;gap:.25rem}
+  .pill{min-height:40px;display:inline-flex;align-items:center;padding-inline:.75rem}
+  /* תפריט תחתון מעל ה-home indicator */
+  .bottom-bar{padding-bottom:calc(0.375rem + env(safe-area-inset-bottom))}
+  .toast-wrap{bottom:calc(6rem + env(safe-area-inset-bottom))}
+  @media(min-width:768px){.toast-wrap{bottom:2rem}}
+  /* מודאל שתמיד נגלל במסך קטן */
+  .modal-card{max-height:86dvh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  @media(min-width:768px){ #advf>summary{display:none} }
+  #advf>summary{min-height:44px}
+  .line-clamp-1{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .card{background:#fff;border:1px solid #e2e8f0;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .tab-on{background:#131c2e;color:#fff}
+  .no-sb::-webkit-scrollbar{display:none}
+  .no-sb{-ms-overflow-style:none;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+  .no-sb>*{scroll-snap-align:start}
+  ::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:#c3cfdd;border-radius:9999px}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .up{animation:up .25s ease-out forwards}
+  details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}
+</style>
 </head>
-<body>
+<body class="min-h-screen antialiased">
 
-<!-- ======== HERO / HEADER ======== -->
-<header id="hdr" class="hdr">
-  <div class="hdr-in">
-    <div class="hdr-row">
-      <div class="hdr-txt">
-        <div class="hdr-kicker"><span id="hdr-badge" class="badge badge-amber">גל קור · ייתכן שלג</span></div>
-        <h1 id="hdr-title" class="hdr-title">הגולן בדצמבר</h1>
-        <p id="hdr-sub" class="hdr-sub">אל-רום · 1,070 מ׳ · רביעי–שישי 9–11.12</p>
+<div id="toasts" class="toast-wrap fixed left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+<!-- ======= HEADER ======= -->
+<header class="bg-gradient-to-l from-ink-900 via-ink-800 to-[#24406b] text-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3.5">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div>
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] sm:text-xs text-frost-100 mb-1">
+          <span class="bg-white/10 px-2 py-0.5 rounded-full">❄️ אל-רום · 9–11.12</span>
+          <span class="hidden sm:inline bg-white/10 px-2 py-0.5 rounded-full">1,070 מ׳</span>
+          <span class="hidden sm:inline bg-white/10 px-2 py-0.5 rounded-full">👫 זוג + בת שנה</span>
+          <span class="bg-ember-500/90 text-ink-900 font-bold px-2 py-0.5 rounded-full">גל קור · ייתכן שלג</span>
+        </div>
+        <h1 class="text-base sm:text-2xl font-extrabold tracking-tight leading-tight">הגולן בדצמבר — תכנון לפי מזג אוויר אמיתי</h1>
+        <p class="hidden sm:block text-frost-300 text-[11px] sm:text-sm mt-0.5">69 מקומות מאומתים · מסלול דו-מסלולי לכל יום (יבש / גשום) · הכל ממוין לפי מרחק מאל-רום</p>
       </div>
-      <button class="mode-switch" id="mode-switch" onclick="toggleMode()" aria-label="החלפת מצב מזג אוויר">
-        <span class="ms-track"><span class="ms-thumb" id="ms-thumb"></span>
-          <span class="ms-opt" data-m="dry">יבש</span><span class="ms-opt" data-m="wet">גשום</span>
-        </span>
-      </button>
+      <nav class="hidden md:flex flex-wrap gap-1.5">
+        <button onclick="go('brief')"  id="nav-brief"  class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🌦️ בריפינג חורף</button>
+        <button onclick="go('explore')" id="nav-explore" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🔍 סייר (<span id="cnt-all">69</span>)</button>
+        <button onclick="go('map')"   id="nav-map"   class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🗺️ מפה</button>
+        <button onclick="go('plan')"  id="nav-plan"  class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">📅 לו״ז <span id="cnt-plan" class="bg-ember-400 text-ink-900 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span></button>
+        <button onclick="go('pack')"  id="nav-pack"  class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">🎒 ציוד <span id="cnt-pack" class="bg-white/20 text-[10px] font-bold px-1.5 py-0.5 rounded-full">0/14</span></button>
+        <button onclick="go('reels')" id="nav-reels" class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">📱 Reels ודירוגים</button>
+        <button onclick="go('live')"  id="nav-live"  class="nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition">📡 בדיקות לייב</button>
+      </nav>
     </div>
   </div>
 </header>
 
-<main id="main">
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-5">
 
-  <!-- ======== 1. היום ======== -->
-  <section id="v-today" class="view">
-    <div class="days" id="days"></div>
+<!-- ================= VIEW: BRIEFING ================= -->
+<section id="view-brief" class="space-y-5">
 
-    <div class="card strategy" id="strategy"></div>
+  <div class="card rounded-2xl p-5 border-r-4 border-r-ember-500">
+    <h2 class="text-lg font-extrabold text-ink-900">מה באמת צפוי בשלושת הימים שלכם</h2>
+    <p class="text-sm text-slate-600 mt-1">לפי תחזיות השירות המטאורולוגי ומטאו-טק שפורסמו ב-6–7.12. אל-רום יושב בצפון רמת הגולן בגובה 1,070 מ׳ — בדיוק האזור שבו מוזכר שלג קל. <strong>אמתו שוב בבוקר היציאה</strong> (קישורים בלשונית "בדיקות לייב").</p>
 
-    <h2 class="sec-h">להזמין עכשיו</h2>
-    <div class="stack" id="bookings"></div>
-
-    <h2 class="sec-h">לפני שיוצאים</h2>
-    <div class="grid2" id="hub-tiles"></div>
-  </section>
-
-  <!-- ======== 2. גלה ======== -->
-  <section id="v-explore" class="view hidden">
-    <div class="stories no-sb" id="stories"></div>
-
-    <div class="toolbar">
-      <button class="chip-btn" onclick="openSheet('filters')">
-        <svg class="ic" viewBox="0 0 24 24"><use href="#i-filter"/></svg><span>סינון</span><span class="chip-count" id="filter-count"></span>
-      </button>
-      <div class="searchwrap">
-        <svg class="ic ic-sm"><use href="#i-search"/></svg>
-        <input id="q" type="search" placeholder="שם, יישוב, סגנון…" aria-label="חיפוש" />
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+      <!-- WED -->
+      <div class="rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="bg-slate-800 text-white px-4 py-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold">רביעי 9.12</span>
+            <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full">היום הקשה</span>
+          </div>
+        </div>
+        <div class="p-4 text-sm space-y-2">
+          <p class="font-bold text-slate-800">🌧️❄️ גשם מדי פעם · ירידה נוספת בטמפ׳ · בבוקר ייתכן שלג קל בצפון רמת הגולן</p>
+          <p class="text-slate-600">זה היום הקר והרטוב מהשלושה. שבילי עפר יהיו בוציים, עגלה בשטח כמעט בלתי אפשרית.</p>
+          <div class="bg-frost-50 border border-frost-100 rounded-xl p-2.5 text-[12px] text-ink-800">
+            <strong>האסטרטגיה:</strong> יום <u>מקורה</u>. נסיעות קצרות בלבד (עד רבע שעה), ישיבה בפנים, ערב מוקדם בקיבוץ.
+          </div>
+        </div>
+      </div>
+      <!-- THU -->
+      <div class="rounded-2xl border border-emerald-200 overflow-hidden ring-2 ring-emerald-100">
+        <div class="bg-emerald-800 text-white px-4 py-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold">חמישי 10.12</span>
+            <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full">היום הטוב</span>
+          </div>
+        </div>
+        <div class="p-4 text-sm space-y-2">
+          <p class="font-bold text-slate-800">⛅ מעונן חלקית עד בהיר · גשמים מקומיים מדי פעם · עלייה קלה בטמפ׳ (עדיין קר מהרגיל)</p>
+          <p class="text-slate-600">החלון הטוב לטבע: מפלים בשיא זרימה אחרי שבוע סוער, אוויר צלול ותצפיות פתוחות.</p>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[12px] text-emerald-900">
+            <strong>האסטרטגיה:</strong> היום היחיד שבו שווה "לבזבז" נסיעה ארוכה — אגמון החולה (עונת העגורים!), חרמון, מפל סער או מג׳דל שמס.
+          </div>
+        </div>
+      </div>
+      <!-- FRI -->
+      <div class="rounded-2xl border border-amber-200 overflow-hidden">
+        <div class="bg-amber-700 text-white px-4 py-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold">שישי 11.12</span>
+            <span class="text-[11px] bg-white/15 px-2 py-0.5 rounded-full">חלון קצר</span>
+          </div>
+        </div>
+        <div class="p-4 text-sm space-y-2">
+          <p class="font-bold text-slate-800">🌤️ הקלה משמעותית במזג האוויר</p>
+          <p class="text-slate-600">מצד שני — <strong>כמעט הכל נסגר בין 13:00 ל-15:00</strong>. זה יום של בוקר אחד טוב, לא של שני ביקורים.</p>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[12px] text-amber-900">
+            <strong>האסטרטגיה:</strong> לצאת ב-9:00 בבוקר, דבר אחד איכותי, ולהתחיל לארוז ב-13:00.
+          </div>
+        </div>
       </div>
     </div>
+  </div>
 
-    <div class="res-row"><span id="res-count">69 מקומות</span><button class="link-btn" onclick="resetFilters()">איפוס</button></div>
-
-    <div id="list" class="list"></div>
-    <div id="map-wrap" class="map-wrap hidden"><div id="map"></div></div>
-  </section>
-
-  <!-- ======== 3. לו״ז ======== -->
-  <section id="v-trip" class="view hidden">
-    <div class="seg" id="track-seg">
-      <button class="seg-b on" data-track="A" onclick="setTrack('A')">תוכנית A · יבש</button>
-      <button class="seg-b" data-track="B" onclick="setTrack('B')">תוכנית B · גשום</button>
+  <!-- Decision rules -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <div class="card rounded-2xl p-5">
+      <h3 class="font-extrabold text-ink-900 mb-3">6 כללי החלטה לחורף בגולן העליון</h3>
+      <ol class="space-y-2.5 text-sm text-slate-700">
+        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-lg bg-ink-800 text-white text-xs font-bold grid place-items-center">1</span><span><strong>בגשם — מקורה או כלום.</strong> עגלת קפה חשופה בגובה 1,000 מ׳ ברוח וגשם היא לא בילוי עם בת שנה. סננו "מקורה מלא" בסייר.</span></li>
+        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-lg bg-ink-800 text-white text-xs font-bold grid place-items-center">2</span><span><strong>שלג קל = כבישים, לא מסלולים.</strong> ברכב פרטי רגיל: כביש 98/91 בסדר, אבל העלייה לפסגת הר בנטל ולנווה אטיב נחסמת ראשונה. אם יש שלג — לא יוצאים מהכביש הראשי.</span></li>
+        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-lg bg-ink-800 text-white text-xs font-bold grid place-items-center">3</span><span><strong>הטווח של רבע שעה הוא הזהב שלכם.</strong> אודם (4 דק׳), מרום גולן (8), בנטל (9), שעל (13), עין זיוון (14) ואורטל (16) נותנים יחד 24 מקומות — רובם מקורים. אין סיבה לנסוע רחוק בגשם.</span></li>
+        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-lg bg-ink-800 text-white text-xs font-bold grid place-items-center">4</span><span><strong>תינוקת בת שנה = מנשא, לא עגלה.</strong> בוץ, מדרגות עץ ואבני בזלת רטובות. היחידים שעובדים עם עגלה: תצפית מפל סער, רחבות היקבים, חניוני הקיבוצים.</span></li>
+        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-lg bg-ink-800 text-white text-xs font-bold grid place-items-center">5</span><span><strong>שנ״צ קובע את היום.</strong> שתי יציאות ביום (10:00–13:00 ואז 16:30–19:00) עדיף על יום רצוף אחד. כל המסלולים כאן בנויים כך.</span></li>
+        <li class="flex gap-2.5"><span class="shrink-0 w-6 h-6 rounded-lg bg-ink-800 text-white text-xs font-bold grid place-items-center">6</span><span><strong>טלפנו לפני, לא רק גוגל.</strong> בחורף בגולן עסקים קטנים סוגרים לפי מזג אוויר ולא לפי שעות מפורסמות. בכל כרטיס יש טלפון היכן שמצאתי אותו.</span></li>
+      </ol>
     </div>
-    <div id="timeline"></div>
-    <div class="trip-actions">
-      <button class="btn btn-ghost" onclick="openSheet('custom')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-plus"/></svg>עצירה אישית</button>
-      <button class="btn btn-ghost" onclick="restorePlan()"><svg class="ic" viewBox="0 0 24 24"><use href="#i-refresh"/></svg>שחזור</button>
-      <button class="btn btn-wa" onclick="shareWA()"><svg class="ic" viewBox="0 0 24 24"><use href="#i-send"/></svg>וואטסאפ</button>
-    </div>
-  </section>
 
-  <!-- ======== 4. ציוד ======== -->
-  <section id="v-pack" class="view hidden">
-    <div class="card pack-head">
-      <svg class="ring" viewBox="0 0 80 80" aria-hidden="true">
-        <circle cx="40" cy="40" r="34" class="ring-bg"/>
-        <circle cx="40" cy="40" r="34" class="ring-fg" id="ring-fg"/>
-      </svg>
+    <div class="space-y-4">
+      <div class="card rounded-2xl p-5 border-r-4 border-r-sky-600">
+        <h3 class="font-extrabold text-ink-900">❄️ אתר החרמון — מה המצב באמת</h3>
+        <p class="text-sm text-slate-700 mt-2">השלג הראשון של העונה ירד, ובמפלס התחתון נמדדו כ-2 ס״מ. <strong>הקופות לעונת 2027 עדיין לא נפתחו</strong> ואין מועד לפתיחתן — היא תלויה בכמות השלג. בימים אלה האתר נפתח למבקרים <strong>בחינם</strong> בין 08:00–16:00, כניסה אחרונה 15:00, והרכבל והאטרקציות נפתחים לפי מזג האוויר (הרכבל הפעיל לעלייה הוא רכבל הכיסאות הפתוח — קר מאוד עם תינוקת).</p>
+        <ul class="text-[12px] text-slate-600 mt-2.5 space-y-1 list-disc pr-4">
+          <li>עונת הגלישה 2027 טרם נפתחה — אין תנאי גלישה.</li>
+          <li>בחורף הכניסה בהזמנה ורכישה מראש באתר הרשמי בלבד.</li>
+          <li>כ-32 דק׳ נסיעה מאל-רום. <strong>לכו רק ביום חמישי</strong>, ורק אם המצלמות החיות באתר מראות שהכביש פתוח.</li>
+        </ul>
+        <a href="https://skihermon.co.il/" target="_blank" rel="noopener" class="pill mt-3 text-xs font-bold bg-sky-50 active:bg-sky-100 text-sky-800 rounded-xl">בדיקת מצב ורכישה באתר הרשמי ↗</a>
+      </div>
+
+      <div class="card rounded-2xl p-5 border-r-4 border-r-rose-500">
+        <h3 class="font-extrabold text-ink-900">⚠️ מאגר בנטל (המים החמים) — לא בטיול הזה</h3>
+        <p class="text-sm text-slate-700 mt-2">זה האטרקציה שהאינסטגרם של הגולן אוהב, אבל נכון להיום היא לא מתאימה לכם: הזרימה החמה <strong>אינה קבועה</strong> (לפעמים חמה, לפעמים קרה, לפעמים אין כלל), השטח פרטי, יש שילוט שהמים אינם ראויים לרחצה — והחשוב: קיימת הודעה על עבודות עפר שפגעו באזור המדרגה והמפלונים, עם המלצה להימנע מביקור עד הודעה חדשה.</p>
+        <p class="text-[12px] text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-2.5 mt-2.5"><strong>השורה התחתונה:</strong> הוספתי אותו לסייר ולמפה כדי שתוכלו לראות את הפרטים — מסומן באדום. מים בטמפרטורה לא ידועה, קרקעית לא מוכרת וקור של 5 מעלות בחוץ — לא עם תינוקת בת שנה. אם בכל זאת מתחשק מים חמים, זה אירוע להורה אחד ביום חמישי, ורק לאחר אימות טלפוני.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIEW: EXPLORE ================= -->
+<section id="view-explore" class="hidden space-y-5">
+
+  <!-- distance strip -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">עד 10 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">אודם · מרום גולן · בנטל</span></div><span class="px-2.5 py-1 rounded-xl bg-emerald-100 text-emerald-800 font-extrabold text-xs">13</span></div></div>
+    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">11–25 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">מסעדה · עין זיוון · אורטל · סער</span></div><span class="px-2.5 py-1 rounded-xl bg-teal-100 text-teal-800 font-extrabold text-xs">27</span></div></div>
+    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">26–40 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">מג׳דל שמס · חרמון · קצרין · אגמון</span></div><span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-extrabold text-xs">18</span></div></div>
+    <div class="card rounded-2xl px-3 py-2.5"><div class="flex items-center justify-between gap-2"><div><span class="text-xs font-extrabold text-ink-900 block">41–70 דק׳</span><span class="text-[10px] sm:text-[11px] text-slate-500 line-clamp-1">רמות · כנף · דרום · עמק החולה</span></div><span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-800 font-extrabold text-xs">11</span></div></div>
+  </div>
+
+  <!-- filters -->
+  <div class="card rounded-2xl p-4 sm:p-5">
+    <div class="flex items-center gap-2 overflow-x-auto no-sb pb-1 border-b border-slate-100" id="cats"></div>
+
+    <details id="advf" class="group">
+    <summary class="md:hidden list-none flex items-center justify-between gap-2 pt-3 text-[13px] font-extrabold text-ink-800">
+      <span class="flex items-center gap-2">⚙️ מסננים מתקדמים <span class="text-[11px] font-bold text-slate-400">מרחק · מיגון · תינוקת · יום · מיון</span></span>
+      <span class="text-slate-400 group-open:rotate-180 transition">▾</span>
+    </summary>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 pt-3 md:pt-4 text-sm">
       <div>
-        <p class="pack-n"><span id="pack-done">0</span>/<span id="pack-all">14</span></p>
-        <p class="pack-t">ציוד לגל קור עם גשם בגובה 1,070 מ׳, עם בת שנה</p>
+        <label class="block text-[11px] font-extrabold text-slate-500 mb-1">מרחק מאל-רום</label>
+        <select id="f-drive" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-semibold text-[13px]">
+          <option value="99">הכל (עד 70 דק׳)</option>
+          <option value="10">עד 10 דק׳ — הטווח המיידי</option>
+          <option value="16">עד 16 דק׳ — טווח הגשם</option>
+          <option value="25">עד 25 דק׳</option>
+          <option value="40">עד 40 דק׳</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-500 mb-1">מיגון מהקור והגשם</label>
+        <select id="f-indoor" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-semibold text-[13px]">
+          <option value="all">הכל</option>
+          <option value="full">🏠 מקורה ומחומם מלא</option>
+          <option value="partial">⛱️ מקורה חלקית</option>
+          <option value="none">🌧️ בחוץ בלבד</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-500 mb-1">התאמה לבת שנה</label>
+        <select id="f-baby" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-semibold text-[13px]">
+          <option value="all">הכל</option>
+          <option value="great">👶 מצוין איתה</option>
+          <option value="stroller">🛒 עובד עם עגלה</option>
+          <option value="evening">🍷 זוגי / ערב</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-500 mb-1">יום</label>
+        <select id="f-day" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-semibold text-[13px]">
+          <option value="all">כל הימים</option>
+          <option value="fri">פתוח בשישי</option>
+          <option value="eve">פתוח בערב</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-extrabold text-slate-500 mb-1">מיון</label>
+        <select id="f-sort" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 font-semibold text-[13px]">
+          <option value="drive">לפי מרחק מאל-רום</option>
+          <option value="rating">⭐ לפי דירוג (מדורגים קודם)</option>
+        </select>
+      </div>
+      <div class="relative lg:col-span-2">
+        <label class="block text-[11px] font-extrabold text-slate-500 mb-1">חיפוש</label>
+        <input id="f-q" type="text" placeholder="שם, יישוב, סגנון…" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-[13px]" />
       </div>
     </div>
-    <div id="pack"></div>
-    <div class="card note" id="geo-note"></div>
-  </section>
+    </details>
+    <div class="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100 overflow-x-auto no-sb">
+      <div class="flex gap-2 shrink-0">
+        <button onclick="quick('rain')" class="px-3.5 py-2.5 bg-frost-50 active:bg-frost-100 text-ink-800 font-bold rounded-xl text-[12px]">🌧️ תוכנית גשם</button>
+        <button onclick="quick('near')" class="px-3.5 py-2.5 bg-emerald-50 active:bg-emerald-100 text-emerald-800 font-bold rounded-xl text-[12px]">📍 ליד הבית</button>
+        <button onclick="quick('rated')" class="px-3.5 py-2.5 bg-amber-50 active:bg-amber-100 text-amber-800 font-bold rounded-xl text-[12px]">⭐ מדורגים גבוה</button>
+        <button onclick="quick('insta')" class="px-3.5 py-2.5 bg-pink-50 active:bg-pink-100 text-pink-800 font-bold rounded-xl text-[12px]">📱 כוכבי Reels</button>
+        <button onclick="resetF()" class="px-3.5 py-2.5 bg-slate-100 active:bg-slate-300 text-slate-700 font-bold rounded-xl text-[12px]">↺ איפוס</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between">
+    <h2 class="text-sm font-extrabold text-slate-700">מציג <span id="cnt-vis" class="text-ink-900">69</span> מקומות</h2>
+    <span class="text-[11px] text-slate-500">ממוין לפי מרחק נסיעה</span>
+  </div>
+
+  <div id="grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+</section>
+
+<!-- ================= VIEW: MAP ================= -->
+<section id="view-map" class="hidden space-y-4">
+  <div class="card rounded-2xl p-4 sm:p-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-extrabold text-ink-900">מפת כל המקומות</h2>
+        <p class="text-[12px] sm:text-sm text-slate-500 mt-0.5">69 נקודות + בסיס הלינה באל-רום. המפה מכבדת את הסינון שבחרתם בסייר.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button id="btn-geo" onclick="locateMe()" class="act-btn px-4 bg-ink-800 active:bg-ink-600 text-white font-bold rounded-xl text-[12px]">📍 המיקום שלי</button>
+        <button onclick="fitAll()" class="act-btn px-4 bg-slate-100 active:bg-slate-300 text-slate-800 font-bold rounded-xl text-[12px]">⤢ הצג הכל</button>
+        <button onclick="go('explore')" class="act-btn px-4 bg-frost-50 active:bg-frost-100 text-ink-800 font-bold rounded-xl text-[12px]">⚙️ שינוי סינון</button>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 overflow-x-auto no-sb mt-3 pt-3 border-t border-slate-100 text-[11px]">
+      <span class="shrink-0 font-extrabold text-slate-500">מקרא:</span>
+      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0b1220"></i> הבסיס</span>
+      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:#dc2626"></i> אוכל</span>
+      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:#b45309"></i> קפה</span>
+      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:#7e22ce"></i> יקבים</span>
+      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0f766e"></i> מקורה</span>
+      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:#15803d"></i> טבע</span>
+      <span class="shrink-0 inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100"><i class="w-2.5 h-2.5 rounded-full inline-block" style="background:#0284c7"></i> שלג</span>
+    </div>
+  </div>
+
+  <div id="geo-status" class="hidden card rounded-2xl p-3.5 text-[13px]"></div>
+
+  <div class="card rounded-2xl overflow-hidden">
+    <div id="map" style="height:70vh;min-height:420px;width:100%;background:#dfe7ef"></div>
+  </div>
+
+  <div id="near-list" class="hidden card rounded-2xl p-4">
+    <h3 class="font-extrabold text-ink-900 text-sm mb-2">הכי קרוב אליכם עכשיו</h3>
+    <div id="near-rows" class="space-y-2"></div>
+  </div>
+
+  <div class="card rounded-2xl p-4 text-[12px] text-slate-600 leading-relaxed">
+    <strong class="text-ink-900">דיוק הנקודות — מה שחשוב לדעת:</strong>
+    הפינים ממוקמים ברמת היישוב, לא בכניסה המדויקת לעסק. <span id="geo-v-count" class="font-bold"></span> מהם מקואורדינטות מאומתות (ויקיפדיה / ויקינתונים / OpenStreetMap) ו-<span id="geo-a-count" class="font-bold"></span> הם אומדן באזור היישוב ומסומנים בטבעת מקווקוות.
+    <strong>לניווט בפועל השתמשו בכפתור Waze שבכל פין</strong> — הוא מחפש לפי שם, וזה מדויק יותר מכל קואורדינטה שאשים כאן.
+    זמני הנסיעה הם אומדן ממרחק אווירי עם מקדם דרך (גבוה יותר לכבישים המפותלים 99/989) — לא ניווט אמיתי.
+  </div>
+</section>
+
+<!-- ================= VIEW: PLAN ================= -->
+<section id="view-plan" class="hidden space-y-5">
+  <div class="card rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <div>
+      <h2 class="text-lg font-extrabold text-ink-900">לו״ז 9–11.12 · מסלול כפול לכל יום</h2>
+      <p class="text-[12px] sm:text-sm text-slate-500 mt-0.5">לכל יום יש <strong>תוכנית A</strong> (אם יבש) ו<strong>תוכנית B</strong> (אם גשם/שלג). נשמר אוטומטית בדפדפן.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="openCustom()" class="act-btn px-4 bg-slate-100 active:bg-slate-300 text-slate-800 font-bold rounded-xl text-[12px]">+ עצירה אישית</button>
+      <button onclick="loadDefault()" class="act-btn px-4 bg-frost-50 active:bg-frost-100 text-ink-800 font-bold rounded-xl text-[12px]">✨ שחזר מסלול מומלץ</button>
+      <button onclick="toWA()" class="act-btn px-5 bg-[#25D366] active:bg-[#1ebe5d] text-white font-bold rounded-xl text-[12px] shadow-sm">📲 שלח לוואטסאפ</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="card rounded-2xl p-4 border-t-4 border-t-slate-700 flex flex-col">
+      <div class="flex items-start justify-between mb-1">
+        <div><h3 class="font-extrabold text-ink-900">רביעי 9.12</h3><p class="text-[11px] text-slate-500">הגעה · גשם וקור · הכל בטווח רבע שעה</p></div>
+        <span class="text-[10px] font-extrabold bg-slate-200 text-slate-700 px-2 py-1 rounded-full">יום 1</span>
+      </div>
+      <div class="text-[11px] bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 mb-3 text-slate-600">💡 היום היחיד שבו מותר לא לצאת מהקיבוץ אחרי 17:00</div>
+      <div id="d-wed" class="space-y-2.5 flex-1"></div>
+    </div>
+    <div class="card rounded-2xl p-4 border-t-4 border-t-emerald-600 flex flex-col">
+      <div class="flex items-start justify-between mb-1">
+        <div><h3 class="font-extrabold text-ink-900">חמישי 10.12</h3><p class="text-[11px] text-slate-500">היום הגדול · מפלים · נוף · מג׳דל שמס</p></div>
+        <span class="text-[10px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-1 rounded-full">יום 2</span>
+      </div>
+      <div class="text-[11px] bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5 mb-3 text-emerald-800">💡 היום היחיד להשקיע בו נסיעה של 20–35 דק׳</div>
+      <div id="d-thu" class="space-y-2.5 flex-1"></div>
+    </div>
+    <div class="card rounded-2xl p-4 border-t-4 border-t-amber-500 flex flex-col">
+      <div class="flex items-start justify-between mb-1">
+        <div><h3 class="font-extrabold text-ink-900">שישי 11.12</h3><p class="text-[11px] text-amber-700 font-semibold">חלון 9:00–13:00 בלבד</p></div>
+        <span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-2 py-1 rounded-full">יום 3</span>
+      </div>
+      <div class="text-[11px] bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 mb-3 text-amber-800">💡 מזג אוויר טוב אבל שעות סגירה מוקדמות — דבר אחד טוב</div>
+      <div id="d-fri" class="space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VIEW: REELS ================= -->
+<section id="view-reels" class="hidden space-y-5">
+
+  <div class="card rounded-2xl p-5 border-r-4 border-r-pink-500">
+    <h2 class="text-lg font-extrabold text-ink-900">מה הגולן באמת מראה ב-Reels — ומה מזה עובד בדצמבר</h2>
+    <p class="text-sm text-slate-600 mt-1.5">שקיפות לפני הכל: אני לא יכול לנגן לכם סרטונים או למדוד צפיות. מה שכן עשיתי — זיהיתי אילו מקומות חוזרים שוב ושוב בתוכן הטיולים של הגולן (יוצרי תוכן, מגזיני טיולים וכתבות שמצטטות פוסטים), ובדקתי כל אחד מהם מול המציאות של 9–11.12: שעות, מיגון מהגשם, והאם זה בכלל פעיל.</p>
+    <p class="text-[12px] text-pink-900 bg-pink-50 border border-pink-200 rounded-xl p-2.5 mt-3"><strong>הכלל שחוסך אכזבות:</strong> תוכן הגולן ב-Reels מצולם כמעט כולו באביב ובקיץ — ירוק, פריחה, מעיינות, ישיבה בחוץ. בדצמבר אותו מקום בדיוק נראה אחרת לגמרי. בכרטיסי הסייר יש תג <span class="font-extrabold">📱 כוכב Reels</span> על 11 מקומות כאלה, עם תיאור מה המצב שלהם עכשיו.</p>
+  </div>
+
+  <!-- traps -->
+  <div class="card rounded-2xl p-5">
+    <h3 class="font-extrabold text-ink-900 mb-3">4 מלכודות קלאסיות של תוכן גולן — תחסכו נסיעה</h3>
+    <div class="space-y-3">
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+        <p class="font-extrabold text-sm text-rose-900">1. מטרלו — <span class="underline">לא קיים יותר בגולן</span></p>
+        <p class="text-[13px] text-rose-800 mt-1">הקרואסונים של עדי פרץ הם מהפריטים המצולמים ביותר בגולן, והסרטונים עדיין במחזור — אבל אין לאן להגיע. מטרלו הוקם בעין זיוון ב-2019, <strong>נסגר שם ביולי 2024</strong>, ואחרי מעבר להונגריה המותג חזר ונפתח בבנימינה. אין סניף, פופ-אפ או דוכן של מטרלו ברמת הגולן. במרכז המסחרי של עין זיוון פועלת היום החומוסייה של רותם שפיצר — מקום טוב בפני עצמו, ולא קשור למאפייה.</p>
+      </div>
+      <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+        <p class="font-extrabold text-sm text-rose-900">2. "המים החמים במאגר בנטל" — הכוכב הגדול, והבעייתי</p>
+        <p class="text-[13px] text-rose-800 mt-1">זה הסרטון שמביא הכי הרבה אנשים לגולן בחורף ("40 מעלות בחינם בטבע!"). בפועל: הזרימה אינה קבועה, לפעמים המים קרים ולפעמים אין זרימה כלל; השטח פרטי; יש שילוט שהמים אינם ראויים לרחצה; וקיימת הודעה על עבודות עפר שפגעו באזור, עם המלצה להימנע מביקור עד הודעה חדשה. פירוט מלא בלשונית הבריפינג.</p>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+        <p class="font-extrabold text-sm text-amber-900">3. "השלכת של מרום גולן" ו"חוות הלבנדר" — עונה לא נכונה</p>
+        <p class="text-[13px] text-amber-800 mt-1">השלכת האדומה-כתומה של רחובות מרום גולן היא תוכן של אוקטובר-נובמבר; בדצמבר העצים כבר בעיקר נשירים. הלבנדר של רות שדה פורח בין סוף מאי לסוף יולי. אל תבנו יום סביב אחד מהם.</p>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+        <p class="font-extrabold text-sm text-amber-900">4. עגלות הקפה הפוטוגניות — חשופות לרוח</p>
+        <p class="text-[13px] text-amber-800 mt-1">קפקה, חלהוולאוו, ריקו, מוייז — כולן מצולמות ביום שמש עם שולחן בשטח פתוח. ב-1,000 מ׳ בגשם וברוח זה חוויה אחרת. סננו "🏠 מקורה ומחומם" בסייר ליום רביעי.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- what IS worth it -->
+  <div class="card rounded-2xl p-5 border-r-4 border-r-emerald-600">
+    <h3 class="font-extrabold text-ink-900 mb-1">ולהיפך — 3 פריטי Reels שעובדים דווקא עכשיו</h3>
+    <p class="text-[12px] text-slate-500 mb-3">בחורף בגולן יש תוכן שהוא <em>יותר</em> טוב מבאביב, לא פחות.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+        <p class="font-extrabold text-sm text-emerald-900">🔥 הכנאפה והסאג׳ במג׳דל שמס</p>
+        <p class="text-[13px] text-emerald-800 mt-1">כנאפה חמה אצל אבו ג׳בל ופיתות על הסאג׳ באוהל מחומם בתנור עצים. אוכל חם בפנים ביום קר — הפריט הכי חורפי שמצאתי.</p>
+      </div>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+        <p class="font-extrabold text-sm text-emerald-900">💧 מפל סער בשיא זרימה</p>
+        <p class="text-[13px] text-emerald-800 mt-1">כל סרטוני המפלים של הגולן מצולמים אחרי סערות. אתם מגיעים אחרי פתיחת העונה הגשומה ביותר מזה 35 שנה — זה בדיוק החלון.</p>
+      </div>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+        <p class="font-extrabold text-sm text-emerald-900">🏮 סיור העששיות ביער אודם</p>
+        <p class="text-[13px] text-emerald-800 mt-1">ערפל שעוטף יער אלונים באור עששיות — תוכן שעובד רק בחורף. 4 דקות מאל-רום. (בדקו התאמה לגיל שנה לפני שמשלמים.)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- accounts -->
+  <div class="card rounded-2xl p-5">
+    <h3 class="font-extrabold text-ink-900 mb-1">חשבונות ששווה לפתוח לפני היציאה</h3>
+    <p class="text-[12px] text-slate-500 mb-3">אלה החשבונות שמהם מגיע רוב תוכן הגולן שמסתובב. פתחו אותם בערב שלפני — תראו מה המצב <em>עכשיו</em> באזור, כולל אם ירד שלג.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <a href="https://www.instagram.com/north_israel_guider/" target="_blank" rel="noopener" class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-300 transition">
+        <span class="text-lg">📸</span>
+        <div><p class="font-extrabold text-[13px] text-ink-900">@north_israel_guider</p><p class="text-[12px] text-slate-600">בן פרשיץ, "המדריך לצפון" — יוצר תוכן על עסקים, טבע וטיולים בצפון, עם דגש על פינות פחות מוכרות.</p></div>
+      </a>
+      <a href="https://www.instagram.com/meravelmalem/" target="_blank" rel="noopener" class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-300 transition">
+        <span class="text-lg">📸</span>
+        <div><p class="font-extrabold text-[13px] text-ink-900">@meravelmalem</p><p class="text-[12px] text-slate-600">מרב אלמלם — יוצרת תוכן "בניחוח הגולן", מקומית. טובה במיוחד לעסקים קטנים שנפתחים ונסגרים.</p></div>
+      </a>
+      <a href="https://www.instagram.com/explore/tags/%D7%A8%D7%9E%D7%AA%D7%94%D7%92%D7%95%D7%9C%D7%9F/" target="_blank" rel="noopener" class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-300 transition">
+        <span class="text-lg">#️⃣</span>
+        <div><p class="font-extrabold text-[13px] text-ink-900">#רמתהגולן · #גולן · #שלגבגולן</p><p class="text-[12px] text-slate-600">הדרך המהירה לראות מה צולם באזור ב-24 השעות האחרונות — שימושי מאוד בשאלה "האם יש שלג".</p></div>
+      </a>
+      <a href="https://www.instagram.com/cafe_hamma/" target="_blank" rel="noopener" class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-300 transition">
+        <span class="text-lg">☕</span>
+        <div><p class="font-extrabold text-[13px] text-ink-900">@cafe_hamma · @nino_coffeecart · @odemfarm</p><p class="text-[12px] text-slate-600">עגלות קפה וחוות מקומיות. העגלות מעדכנות פתיחה וסגירה בסטורי — בחורף זו הדרך האמינה ביותר לדעת אם הן פועלות.</p></div>
+      </a>
+      <a href="https://tourgolan.org.il/" target="_blank" rel="noopener" class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-pink-300 transition sm:col-span-2">
+        <span class="text-lg">🏛️</span>
+        <div><p class="font-extrabold text-[13px] text-ink-900">תיירות גולן — הרשמי</p><p class="text-[12px] text-slate-600">לא Reels, אבל המקור היחיד שמתחזק עמוד "פתוח בגולן" עם ימים ושעות מעודכנים, ולוח אירועים. זה מה שבאמת צריך בחורף.</p></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ratings table -->
+  <div class="card rounded-2xl p-5">
+    <h3 class="font-extrabold text-ink-900">טבלת הדירוגים — מי באמת מדורג גבוה באזור</h3>
+    <p class="text-[12px] text-slate-500 mt-1 mb-3">ממוין לפי ציון. חשוב: <strong>מספר חוות הדעת חשוב לא פחות מהציון</strong> — 5.0 על בסיס חוות דעת אחת זה רעש, 4.5 על בסיס 601 זה מידע. המקור מצוין בכל שורה.</p>
+    <div class="overflow-x-auto">
+      <table class="w-full text-[13px] text-right">
+        <thead class="text-[11px] text-slate-500 border-b border-slate-200">
+          <tr><th class="py-2 pl-2">מקום</th><th class="py-2">יישוב</th><th class="py-2">ציון</th><th class="py-2">חוות דעת</th><th class="py-2">מרחק</th></tr>
+        </thead>
+        <tbody id="rate-rows" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+    <p class="text-[11px] text-slate-400 mt-3">דירוגים נאספו מ-Google (דרך GoNorth, שמציין תאריך בדיקה), טריפאדוויזר ו-ZAP Rest. דירוג משתנה עם הזמן — למדויק, לחצו Maps בכרטיס.</p>
+  </div>
+</section>
+
+<!-- ================= VIEW: PACK ================= -->
+<section id="view-pack" class="hidden max-w-4xl mx-auto space-y-5">
+  <div class="card rounded-2xl p-5 sm:p-6">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+      <div>
+        <h2 class="text-lg font-extrabold text-ink-900">ציוד לגולן בדצמבר · עם בת שנה</h2>
+        <p class="text-[12px] sm:text-sm text-slate-500 mt-1">נבנה ספציפית לגל קור עם גשם ואפשרות שלג קל בגובה 1,070 מ׳ — לא לרשימת חורף גנרית.</p>
+      </div>
+      <div class="text-left shrink-0">
+        <span id="pack-label" class="text-sm font-extrabold text-emerald-800 block">0/14</span>
+        <div class="w-28 h-2 bg-slate-200 rounded-full overflow-hidden mt-1"><div id="pack-bar" class="h-full bg-emerald-600 transition-all" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div id="pack" class="mt-4 space-y-5"></div>
+  </div>
+</section>
+
+<!-- ================= VIEW: LIVE ================= -->
+<section id="view-live" class="hidden max-w-4xl mx-auto space-y-4">
+  <div class="card rounded-2xl p-5">
+    <h2 class="text-lg font-extrabold text-ink-900">בדיקות לייב — בבוקר של כל יום</h2>
+    <p class="text-sm text-slate-600 mt-1">כל מה שכתוב באפליקציה הזאת נכון לתכנון. בבוקר עצמו, הסדר הזה חוסך נסיעות מבוזבזות.</p>
+    <ol class="mt-4 space-y-3">
+      <li class="flex gap-3 items-start bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <span class="shrink-0 w-7 h-7 rounded-lg bg-ink-800 text-white text-xs font-extrabold grid place-items-center">1</span>
+        <div class="flex-1">
+          <p class="font-bold text-sm text-ink-900">תחזית ומצב כבישים בצפון הגולן</p>
+          <p class="text-[12px] text-slate-600">האם ירד שלג בלילה, האם יש חסימות בעלייה לבנטל/נווה אטיב.</p>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <a href="https://ims.gov.il/he/forecast_northern" target="_blank" rel="noopener" class="pill text-[11px] font-bold bg-white border border-slate-200 rounded-lg active:bg-slate-100">השירות המטאורולוגי ↗</a>
+            <a href="https://www.google.com/maps/@33.1,35.77,11z" target="_blank" rel="noopener" class="pill text-[11px] font-bold bg-white border border-slate-200 rounded-lg active:bg-slate-100">מצב תנועה במפות ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="flex gap-3 items-start bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <span class="shrink-0 w-7 h-7 rounded-lg bg-ink-800 text-white text-xs font-extrabold grid place-items-center">2</span>
+        <div class="flex-1">
+          <p class="font-bold text-sm text-ink-900">אתר החרמון — פתוח? מצלמות חיות?</p>
+          <p class="text-[12px] text-slate-600">הקופות לעונה טרם נפתחו; בימים אלה כניסה חינם 08:00–16:00 לפי מזג אוויר, רכישה מראש בחורף.</p>
+          <a href="https://skihermon.co.il/" target="_blank" rel="noopener" class="pill text-[11px] font-bold bg-white border border-slate-200 rounded-lg active:bg-slate-100 mt-2">skihermon.co.il ↗</a>
+        </div>
+      </li>
+      <li class="flex gap-3 items-start bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <span class="shrink-0 w-7 h-7 rounded-lg bg-ink-800 text-white text-xs font-extrabold grid place-items-center">3</span>
+        <div class="flex-1">
+          <p class="font-bold text-sm text-ink-900">מה פתוח בגולן עכשיו</p>
+          <p class="text-[12px] text-slate-600">תיירות גולן מתחזקת עמוד "פתוח בגולן" עם ימים ושעות מעודכנים לעסקים באזור.</p>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <a href="https://tourgolan.org.il/open_golan/" target="_blank" rel="noopener" class="pill text-[11px] font-bold bg-white border border-slate-200 rounded-lg active:bg-slate-100">פתוח בגולן ↗</a>
+            <a href="https://tourgolan.org.il/eventsgolan/" target="_blank" rel="noopener" class="pill text-[11px] font-bold bg-white border border-slate-200 rounded-lg active:bg-slate-100">אירועים בגולן ↗</a>
+          </div>
+        </div>
+      </li>
+      <li class="flex gap-3 items-start bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <span class="shrink-0 w-7 h-7 rounded-lg bg-ink-800 text-white text-xs font-extrabold grid place-items-center">4</span>
+        <div class="flex-1">
+          <p class="font-bold text-sm text-ink-900">שתי שיחות טלפון בערב שלפני</p>
+          <p class="text-[12px] text-slate-600">למקום שמתוכנן למחר בצהריים, ולמקום שמתוכנן לערב. בחורף בגולן זו הבדיקה היחידה שבאמת עובדת.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="card rounded-2xl p-5">
+    <h3 class="font-extrabold text-ink-900 mb-2">שלוש הזמנות שכדאי לעשות עוד היום</h3>
+    <ul class="text-sm text-slate-700 space-y-2">
+      <li class="flex gap-2"><span>📞</span><span><strong>יקב בהט, עין זיוון</strong> — 074-745-2442. מרכז מבקרים עם מסעדה חלבית, פיצות מהטאבון ופלטות גבינות. המקום המקורה הכי "חופשה" בטווח 10 דקות.</span></li>
+      <li class="flex gap-2"><span>📞</span><span><strong>יקב תל שיפון, אורטל</strong> — מרכז המבקרים פתוח רביעי–שבת, מומלץ להזמין מקום מראש; בחורף יש מתחם פנימי קטן ונעים.</span></li>
+      <li class="flex gap-2"><span>📞</span><span><strong>מסעדת הבוקרים, מרום גולן</strong> — ארוחת ערב אחת טובה במרחק 8 דקות. בחורף בגולן שולחן בלי הזמנה זה הימור.</span></li>
+    </ul>
+  </div>
+</section>
+
 </main>
 
-<!-- ======== FLOATING LIST/MAP PILL ======== -->
-<button id="pill" class="pill hidden" onclick="toggleMapView()">
-  <svg class="ic" viewBox="0 0 24 24"><use href="#i-map"/></svg><span id="pill-t">מפה</span>
-</button>
-
-<!-- ======== TAB BAR ======== -->
-<nav class="tabs" id="tabs">
-  <button class="tab on" data-v="today"   onclick="go('today')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-sun"/></svg><span>היום</span></button>
-  <button class="tab"    data-v="explore" onclick="go('explore')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-compass"/></svg><span>גלה</span></button>
-  <button class="tab"    data-v="trip"    onclick="go('trip')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-route"/></svg><span>לו״ז</span><span class="dot" id="trip-dot">0</span></button>
-  <button class="tab"    data-v="pack"    onclick="go('pack')"><svg class="ic" viewBox="0 0 24 24"><use href="#i-bag"/></svg><span>ציוד</span></button>
+<!-- mobile nav -->
+<nav class="bottom-bar md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur border-t border-slate-200 px-1 pt-1.5 flex items-center justify-around">
+  <button onclick="go('brief')" id="mnav-brief" class="mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl"><span class="text-base">🌦️</span><span class="text-[10px]">בריפינג</span></button>
+  <button onclick="go('explore')" id="mnav-explore" class="mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl"><span class="text-base">🔍</span><span class="text-[10px]">סייר</span></button>
+  <button onclick="go('map')" id="mnav-map" class="mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl"><span class="text-base">🗺️</span><span class="text-[10px]">מפה</span></button>
+  <button onclick="go('plan')" id="mnav-plan" class="mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl relative"><span class="text-base">📅</span><span class="text-[10px]">לו״ז</span><span id="mcnt-plan" class="absolute top-0 left-0.5 bg-ember-400 text-ink-900 text-[9px] font-extrabold w-4 h-4 rounded-full grid place-items-center">0</span></button>
+  <button onclick="go('reels')" id="mnav-reels" class="mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl"><span class="text-base">📱</span><span class="text-[10px]">Reels</span></button>
+  <button onclick="go('pack')" id="mnav-pack" class="mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl"><span class="text-base">🎒</span><span class="text-[10px]">ציוד</span></button>
+  <button onclick="go('live')" id="mnav-live" class="mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl"><span class="text-base">📡</span><span class="text-[10px]">לייב</span></button>
 </nav>
 
-<!-- ======== SHEET ======== -->
-<div id="scrim" class="scrim" onclick="closeSheet()"></div>
-<div id="sheet" class="sheet" role="dialog" aria-modal="true">
-  <div class="grabber" id="grabber"></div>
-  <div class="sheet-head"><h3 id="sheet-title"></h3><button class="icon-btn" onclick="closeSheet()" aria-label="סגירה"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
-  <div class="sheet-body" id="sheet-body"></div>
+<!-- modals -->
+<div id="m-day" class="fixed inset-0 bg-ink-900/50 hidden items-center justify-center z-[70] p-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
+  <div class="modal-card bg-white rounded-2xl max-w-md w-full p-5 space-y-3.5 up">
+    <div class="flex items-center justify-between"><h3 id="m-name" class="font-extrabold text-ink-900">הוספה ללו״ז</h3><button onclick="closeDay()" class="mini-btn w-11 h-11 rounded-full bg-slate-100 active:bg-slate-300 text-slate-500 font-bold">✕</button></div>
+    <div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">יום</label>
+      <select id="m-dsel" class="w-full border border-slate-200 rounded-xl p-2.5 text-sm font-bold bg-slate-50"><option value="wed">רביעי 9.12</option><option value="thu">חמישי 10.12</option><option value="fri">שישי 11.12</option></select></div>
+    <div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">מסלול</label>
+      <select id="m-track" class="w-full border border-slate-200 rounded-xl p-2.5 text-sm font-bold bg-slate-50"><option value="A">A — אם יבש</option><option value="B">B — אם גשם/שלג</option><option value="both">בכל מקרה</option></select></div>
+    <div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">שעה / הערה</label>
+      <input id="m-note" type="text" placeholder="למשל: 10:30 לפני השנ״צ" class="w-full border border-slate-200 rounded-xl p-2.5 text-sm" /></div>
+    <div class="flex gap-2 pt-1"><button onclick="confirmAdd()" class="act-btn flex-1 bg-ink-800 active:bg-ink-600 text-white font-bold rounded-xl text-sm">✓ הוסף</button><button onclick="closeDay()" class="act-btn px-5 bg-slate-100 active:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm">ביטול</button></div>
+  </div>
 </div>
 
-<div id="toasts" class="toasts"></div>
+<div id="m-custom" class="fixed inset-0 bg-ink-900/50 hidden items-center justify-center z-[70] p-4" style="padding-bottom:calc(1rem + env(safe-area-inset-bottom))">
+  <div class="modal-card bg-white rounded-2xl max-w-md w-full p-5 space-y-3.5 up">
+    <div class="flex items-center justify-between"><h3 class="font-extrabold text-ink-900">עצירה אישית</h3><button onclick="closeCustom()" class="mini-btn w-11 h-11 rounded-full bg-slate-100 active:bg-slate-300 text-slate-500 font-bold">✕</button></div>
+    <div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">יום</label>
+      <select id="c-dsel" class="w-full border border-slate-200 rounded-xl p-2.5 text-sm font-bold bg-slate-50"><option value="wed">רביעי 9.12</option><option value="thu">חמישי 10.12</option><option value="fri">שישי 11.12</option></select></div>
+    <div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">מה</label>
+      <input id="c-title" type="text" placeholder="למשל: שנ״צ בחדר" class="w-full border border-slate-200 rounded-xl p-2.5 text-sm" /></div>
+    <div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">שעה / הערה</label>
+      <input id="c-note" type="text" placeholder="14:00–16:30" class="w-full border border-slate-200 rounded-xl p-2.5 text-sm" /></div>
+    <div class="flex gap-2 pt-1"><button onclick="confirmCustom()" class="act-btn flex-1 bg-ink-800 active:bg-ink-600 text-white font-bold rounded-xl text-sm">✓ הוסף</button><button onclick="closeCustom()" class="act-btn px-5 bg-slate-100 active:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm">ביטול</button></div>
+  </div>
+</div>
 
-<!-- ======== ICONS (Lucide-style, 1.75px stroke) ======== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></g>
-<g id="i-compass"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></g>
-<g id="i-route"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></g>
-<g id="i-bag"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g>
-<g id="i-map"><path d="m9 4-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></g>
-<g id="i-list"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></g>
-<g id="i-filter"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></g>
-<g id="i-search"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></g>
-<g id="i-x"><path d="M6 6l12 12M18 6L6 18"/></g>
-<g id="i-plus"><path d="M12 5v14M5 12h14"/></g>
-<g id="i-refresh"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></g>
-<g id="i-send"><path d="M21 3 10.5 13.5M21 3l-7 18-3.5-7.5L3 10z"/></g>
-<g id="i-phone"><path d="M5 3h4l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3z"/></g>
-<g id="i-nav"><path d="m3 11 18-8-8 18-2-8z"/></g>
-<g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></g>
-<g id="i-car"><path d="M3 16v-3l2.2-5.2A2 2 0 0 1 7 6.5h10a2 2 0 0 1 1.8 1.3L21 13v3"/><path d="M3 16h18"/><circle cx="7.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></g>
-<g id="i-home"><path d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></g>
-<g id="i-star"><path d="m12 4 2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z"/></g>
-<g id="i-alert"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/></g>
-<g id="i-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></g>
-<g id="i-chev"><path d="m9 6 6 6-6 6"/></g>
-<g id="i-up"><path d="m6 15 6-6 6 6"/></g>
-<g id="i-down"><path d="m6 9 6 6 6-6"/></g>
-<g id="i-trash"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13"/></g>
-<g id="i-baby"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 14.5a3.5 3.5 0 0 0 5 0"/></g>
-<g id="i-roof"><path d="M3 11 12 4l9 7"/><path d="M5 11v9h14v-9"/></g>
-<g id="i-rain"><path d="M7 15a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.3 1.4A3.5 3.5 0 0 1 17.5 15z"/><path d="M9 19l-.7 1.5M13 19l-.7 1.5M17 19l-.7 1.5"/></g>
-<g id="i-location"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></g>
-<g id="i-expand"><path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5"/></g>
-</defs></svg>
+<script>
+/* ============ DATA ============ */
+const CATS = [
+  {k:'all',   l:'הכל'},
+  {k:'food',  l:'🍽️ אוכל'},
+  {k:'cafe',  l:'☕ קפה ומאפה'},
+  {k:'winery',l:'🍷 יקבים'},
+  {k:'indoor',l:'🏠 מקורה / ערב'},
+  {k:'nature',l:'🏞️ טבע ותצפיות'},
+  {k:'snow',  l:'❄️ שלג וחרמון'}
+];
 
-<script src="data.js"></script>
-<script src="content.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js" defer></script>
-<script src="app.js" defer></script>
+const P = [
+// ---------- 0–10 min ----------
+{id:'salon-bazelet',name:'סלון בזלת',loc:'קיבוץ אורטל',cat:'cafe',lat:33.085,lng:35.76139,geo:'V',km:10.5,drive:16,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'א׳–ד׳ 9:00–15:30 · ה׳ 9:00–20:00 · ו׳ 9:00–15:00',fri:true,eve:true,
+ tag:'הבחירה מספר 1 ליום הגשום',
+ why:'בית קפה-מסעדה כשר במבנה בזלת עגול עם חלונות פנורמיים שמכניסים את נוף הגולן פנימה. נפתח על ידי רותם שפיצר, הבעלים של החומוסייה בעין זיוון, במקום מאפיית אפרתה הוותיקה.',
+ winter:'מקורה לגמרי, 16 דקות נסיעה, ובחמישי בערב מוסיפים פיצות ופיש אנד צ׳יפס — ארוחת ערב במרחק נגיעה מהמיטה.',
+ baby_t:'מבנה סגור וחם, מקום להניח עגלה, וקפה שלא תצטרכו לשתות בעמידה ברוח.',
+ src:'ישראל היום · איפה אוכלים'},
+
+{id:'tel-shifon',name:'יקב תל שיפון (לשעבר אורטל)',loc:'קיבוץ אורטל',cat:'winery',lat:33.085,lng:35.76139,geo:'V',km:10.5,drive:16,indoor:'full',kosher:true,baby:'ok',stroller:true,
+ hours:'מרכז המבקרים א׳–ה׳ 11:00–16:00 · פתוח רביעי–שבת · מומלץ להזמין',fri:true,eve:false,
+ tag:'יקב כשר עם מתחם פנימי לחורף',
+ why:'מרכז מבקרים לטעימות יין, סיורים, רכישת יינות וסלסלות פיקניק מול הכרמים ונופי צפון הגולן.',
+ winter:'באתר היקב מצוין שבימי החורף יש מתחם פנימי קטן ונחמד — בדיוק מה שצריך כשבחוץ 5 מעלות ורוח. קיים מרחב מוגן באזור.',
+ baby_t:'ישיבה בפנים ונסיעה של 16 דקות הלוך-חזור; אפשר לשלב עם סלון בזלת באותו קיבוץ.',
+ src:'telshifonwinery.co.il'},
+
+{id:'har-odem',name:'יקב הר אודם',loc:'מושב אודם',cat:'winery',lat:33.19361,lng:35.74944,geo:'V',km:2.6,drive:4,indoor:'full',kosher:true,baby:'ok',stroller:true,
+ hours:'מרכז המבקרים כל יום 10:00–16:00 · בתיאום מראש',fri:true,eve:false,phone:'04-6871122',
+ tag:'היקב הגבוה והצפוני בישראל · 1,100 מ׳',
+ why:'יקב משפחתי של משפחת אלפסי בלב הר אודם, בגובה 1,100 מ׳ — הגבוה והצפוני בישראל. ארבעה מסלולי טעימות (כ-40–60 ₪), הסברים על תהליך הייצור וסיור במשק. כשר.',
+ winter:'אפשר לעשות את הטעימה במרכז המבקרים המקורה במקום בגינת היקב. 4 דקות מאל-רום — הכי קרוב שיש.',
+ baby_t:'טעימה של 45 דקות בפנים זה בול בפוזה של בת שנה אחרי שנ״צ. לא לצפות מעבר לזה.',
+ src:'ynet · טיולי'},
+
+{id:'halhavlav',name:'חלהוולאוו',loc:'מושב אודם',cat:'cafe',lat:33.19361,lng:35.74944,geo:'V',km:2.6,drive:4,indoor:'partial',kosher:false,baby:'ok',stroller:true,
+ hours:'משתנה — לבדוק לפני',fri:true,eve:false,
+ insta:true,
+ tag:'עגלת קפה בלב יער אודם',
+ why:'עגלת קפה קטנה ומקסימה במושב אודם, בלב היער: קפה איכותי ומאפים בעבודת יד.',
+ winter:'עגלה = חשוף. ביום גשום זה לא יעבוד, ביום חמישי הבהיר זה עצירה מושלמת בדרך ליער אודם.',
+ baby_t:'עצירה של 20 דקות, לא יותר. בקור כזה אין טעם לנסות לשבת בחוץ עם תינוקת.',
+ src:'איפה אוכלים · דרכי'},
+
+{id:'odem-forest',name:'יער אודם והג׳ובה הגדולה',loc:'מושב אודם',cat:'nature',lat:33.19361,lng:35.74944,geo:'V',km:2.6,drive:4,indoor:'none',kosher:null,baby:'ok',stroller:false,
+ hours:'כל שעות היום · חינם',fri:true,eve:false,
+ tag:'יער אלונים באווירה אירופאית',
+ why:'יער אלונים בצפון הרמה עם אווירה של יער אירופאי, תופעות וולקניות ייחודיות וצמחייה מיוחדת. בחורף: שלכת אחרונה, פטריות אחרי הגשם ואוויר צלול.',
+ winter:'אחרי שבוע גשום השבילים יהיו בוציים — הליכה קצרה ליד החניה, לא מסלול. עם שלג קל זה המקום היפה ביותר בטווח 10 דקות.',
+ baby_t:'מנשא בלבד, לא עגלה. 30–40 דקות בחוץ זה המקסימום בטמפרטורות האלה.',
+ src:'תיירות גולן · מדריכי חורף'},
+
+{id:'odem-lantern',name:'סיור עששיות ביער אודם (בשביל היער)',loc:'מושב אודם',cat:'nature',lat:33.19361,lng:35.74944,geo:'V',km:2.6,drive:4,indoor:'none',kosher:null,baby:'evening',stroller:false,
+ hours:'כל ערב בתיאום מראש · סיור שקיעה (בחנוכה גם 16:15) · כ-65 ₪',fri:true,eve:true,phone:'050-6894560',
+ insta:true,
+ tag:'חוויית הערב של האזור — אבל לא לגיל שנה',
+ why:'הליכה לילית מודרכת ביער אודם עם עששית אישית לכל משתתף: תופעות וולקניות, חיות הלילה, כוכבים או ערפל שעוטף את היער. הדרכה קלילה, כ-שעה עד שעה וחצי.',
+ winter:'זו האטרקציה שהופיעה בכל מדריכי החנוכה של 2026 — ומגיעה בדיוק לימים שלכם.',
+ baby_t:'⚠️ מופיע כמתאים למשפחות מגיל 5, והמסלול מצוין כלא מתאים לעגלות. עם בת שנה בקור ובחושך — או במנשא עם שכבות כבדות, או לדלג. שאלו בטלפון לפני שאתם משלמים.',
+ src:'תיירות גולן · ynet · israel-camping'},
+
+{id:'habokrim',name:'מסעדת הבוקרים',loc:'קיבוץ מרום גולן',cat:'food',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'מומלץ להזמין · מופיעה כפתוחה בשישי',fri:true,eve:true,rating:'4.0 · 35 חוות דעת (Rest)',
+ tag:'ארוחת הערב הטובה הקרובה אליכם',
+ why:'מסעדת בשרים כשרה ותיקה במרום גולן, באווירת בוקרים אותנטית — המסעדה הוותיקה והטובה של הקיבוץ לפי תיירות גולן.',
+ winter:'8 דקות נסיעה בחשכה וגשם זה כלום. זו הארוחה שמצדיקה את עצמה בדיוק כי לא צריך לנסוע בשבילה.',
+ baby_t:'מסעדה גדולה ומרווחת, שעה מוקדמת (18:30) = פחות עומס ויותר סבלנות מהצוות.',
+ src:'Rest · תיירות מרום גולן'},
+
+{id:'lapizzale',name:'לפיצהל׳ה בר',loc:'קיבוץ מרום גולן',cat:'food',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'לבדוק לפני · 10% הנחה בישיבה במקום',fri:true,eve:true,rating:'4.3 טריפאדוויזר · 4.5 Rest',
+ tag:'פיצה כשרה ובר — הפתרון לערב גרוע',
+ why:'פיצריית בוטיק ובר אלכוהול בלב מרום גולן, עם משלוחים לכל היישובים בצפון הרמה.',
+ winter:'שתי אפשרויות ביום הגשום: לשבת שם, או — אם התינוקת גמורה — להזמין פיצה לאל-רום ולהישאר בחדר. הם מגיעים לכל צפון הרמה.',
+ baby_t:'פיצה היא המנה הכי ידידותית לבת שנה שיש. שולחן בשעה מוקדמת ונגמר העניין.',
+ src:'תיירות גולן · טריפאדוויזר · Rest'},
+
+{id:'norden',name:'NORDEN — נקניקיות ובירה בייצור עצמי',loc:'קיבוץ מרום גולן',cat:'food',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'ב׳–ה׳ 18:00–22:00 · ו׳–ש׳ 12:00–16:00 (מקורות שונים עד 18:00) · לאמת',fri:true,eve:true,phone:'052-324-6622',
+ tag:'⭐ מזללת בשרים ומבשלת בירה — חם בפנים',
+ why:'מסעדת אוכל רחוב של דאשה ואביב, זוג צעיר ממרום גולן, שמייצרים בעצמם בירה, נקניקיות ובשרים מעושנים. שלוש בירות לאגר שנקראות על שם עונות השנה כפי שהן בגולן, לצד בירת חיטה ו-IPA. טווח מחירים 20–165 ₪ למנה.',
+ winter:'הביקורות מציינות במפורש "היה נעים וחם בפנים" — וזה בדיוק הקריטריון שלכם לדצמבר. 8 דקות מאל-רום, ופתוח בערב באמצע השבוע, מה שנדיר באזור בחורף.',
+ baby_t:'יש שניצל וצ׳יפס לילדים ומגש טעימות לשיתוף. בשישי-שבת הם פתוחים בצהריים — שעה הרבה יותר נוחה איתה מאשר 20:00.',
+ src:'גלובס · כלכליסט · Rest · איפה אוכלים'},
+
+{id:'parchonit',name:'פרחונית',loc:'קיבוץ מרום גולן',cat:'cafe',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'א׳–ה׳ 8:00–14:00 · ו׳ עד 13:00 · שבת סגור',fri:true,eve:false,
+ tag:'קפה בוקר בין הפרחים — מקורה',
+ why:'חנות פרחים ומתנות שמשלבת בית מאפה: יושבים בין הפרחים והעציצים עם קפה איכותי, מאפים וכריכים בעבודת יד, ואפשר לקנות מזכרות מהגולן.',
+ winter:'בוקר גשום עם תינוקת בחממת פרחים חמה ומוארת — זה פתרון טוב בהרבה מניסיון להחזיק כוס קפה ברוח.',
+ baby_t:'צבעים, עציצים ודברים מעניינים בגובה העיניים. בת שנה תהיה עסוקה 40 דקות.',
+ src:'תיירות גולן'},
+
+{id:'cowboy-ranch',name:'חוות הבוקרים (סוסים)',loc:'קיבוץ מרום גולן',cat:'nature',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'none',kosher:null,baby:'great',stroller:true,
+ hours:'בתיאום מראש',fri:true,eve:false,
+ tag:'סוסים מקרוב — בלי לרכוב',
+ why:'חוות רכיבה בלב מרום גולן עם סוסים מטופחים וידידותיים, טיולי רכיבה סביב הר בנטל ובמטעי הקיבוץ, ושיעורי רכיבה מכיתה א׳ ומעלה.',
+ winter:'בגשם האורווה עצמה מספקת מחסה חלקי. אין צורך בפעילות משלמת — ביקור של 20 דקות לראות סוסים עובד.',
+ baby_t:'הדבר שיעשה לבת שנה את הטיול. סוס גדול ממטר וחצי מרתק בגיל הזה יותר מכל נוף.',
+ src:'תיירות גולן · zimmer'},
+
+{id:'bahat',name:'יקב בהט · מרכז מבקרים ומסעדה חלבית',loc:'קיבוץ עין זיוון',cat:'winery',lat:33.09639,lng:35.79639,geo:'V',km:9.5,drive:14,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'א׳–ה׳ 10:00–18:30 · ו׳ 9:00–17:00 · שבת סגור',fri:true,eve:true,phone:'074-745-2442',
+ tag:'⭐ הטוב ביותר בשילוב יין + אוכל + מקורה',
+ why:'יקב בוטיק משפחתי כשר עם מרכז מבקרים ובר טעימות (7–8 יינות וליקרים, אפשר להוסיף גבינות), חדר חביות ומזקקה. בתוך המרכז מסעדה חלבית: ארוחות בוקר, פלטות גבינות ופיצות היישר מהטאבון.',
+ winter:'זה הכרטיס המנצח שלכם לימים הקרים: שעות פתיחה ארוכות (עד 18:30!), מקורה, יש גם אוכל לבת שנה וגם יין להורים — והכל 14 דקות מאל-רום. גם בשישי פתוח עד 17:00, חריג באזור.',
+ baby_t:'פיצה מטאבון + מרחב ישיבה בפנים. ההורים טועמים, היא אוכלת. מודל עובד.',
+ src:'bahatwinery.co.il · טיולי'},
+
+{id:'pelter',name:'יקב פלטר',loc:'קיבוץ עין זיוון',cat:'winery',lat:33.09639,lng:35.79639,geo:'V',km:9.5,drive:14,indoor:'partial',kosher:false,baby:'ok',stroller:true,
+ hours:'מומלץ לתאם טעימות מראש',fri:true,eve:false,
+ tag:'מהיקבים האהובים בישראל',
+ why:'יקב בוטיק שהוקם על ידי טל וניר פלטר בשנת 2001, עם מרכז מבקרים ואירוח אישי ונעים. מופיע כאחד היקבים האהובים בישראל.',
+ winter:'אם רוצים טעימה אחת "רצינית" ולא כשרה — זה הכתובת. חובה לתאם מראש בחורף.',
+ baby_t:'מתאים יותר כשהיא ישנה בעגלה או במשמרת של הורה אחד.',
+ src:'north-il · מדריכי גולן 2026'},
+
+{id:'dekarina',name:'דה קרינה — בוטיק וסדנת שוקולד',loc:'קיבוץ עין זיוון',cat:'indoor',lat:33.09639,lng:35.79639,geo:'V',km:9.5,drive:14,indoor:'full',kosher:true,baby:'ok',stroller:true,
+ hours:'ב׳–ה׳ 10:00–17:00 · ו׳ וערבי חג 09:00–15:00 · שבת וחג סגור · בתיאום מראש',fri:true,eve:false,phone:'04-699-3622',
+ insta:true,
+ tag:'שוקולד בוטיק · מקורה · ⚠️ הסדנה מגיל 3',
+ why:'מפעל שוקולד בוטיק ומרכז מבקרים של משפחת צ׳פלינסקי, דור שלישי לשוקולטיירים שהגיעו מארגנטינה. הסדנה כוללת סרט, הצצה לקו הייצור, טעימות, וערכה אישית שבה כל משתתף מכין פרלינים ושוקולד משלו ולוקח הביתה. משך כ-30–45 דקות. כשר למהדרין, חלב ישראל, והמקום מונגש.',
+ winter:'אטרקציית הגשם הקלאסית של האזור: חם, מתוק, בפנים, ו-14 דקות מאל-רום. יש גם בית קפה עם משקאות שוקולד.',
+ baby_t:'⚠️ <strong>חשוב מאוד: הסדנה היא מגיל 3 ומעלה בלבד, ותינוקות מתחת לגיל 3 לא יכולים להיכנס לחדר הסדנה</strong> (יש גם אזהרת סכנת חנק מתחת לגיל 5). כלומר הסדנה אינה אופציה בטיול הזה, אלא אם אחד מכם נשאר בחוץ איתה. מה שכן פתוח לכם: חנות הבוטיק ובית הקפה, שניהם מקורים ונגישים. מחיר הסדנה נע בין כ-64 ל-95 ₪ לאדם לפי המקור והמבצע — לאמת בהזמנה.',
+ src:'de-karina.co.il · תיירות גולן · טיולי · ynet'},
+
+{id:'humusiya',name:'החומוסייה בעין זיוון',loc:'קיבוץ עין זיוון',cat:'food',lat:33.09639,lng:35.79639,geo:'V',km:9.5,drive:14,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'צהריים · לבדוק שעות שישי',fri:true,eve:false,rating:'3.5 · Rest',phone:'050-309-1070',
+ tag:'צהריים מהיר וחם',
+ why:'חומוסייה כשרה של רותם שפיצר (אותו בעלים של סלון בזלת באורטל) במרכז המסחרי של עין זיוון. בתפריט סוגי חומוס שונים, ולקינוח מלבי.',
+ winter:'חומוס חם ופיתה רכה ביום של 5 מעלות עושים את העבודה טוב יותר מכל מסעדת שף. 14 דקות מאל-רום, מקורה, ואפשר לצאת תוך 40 דקות.',
+ baby_t:'שירות מהיר, אוכל שבת שנה באמת אוכלת (חומוס, טחינה, פיתה), ואפשר לצאת תוך 40 דקות.',
+ src:'Rest · תיירות גולן'},
+
+{id:'beer-garden',name:'גן בירה עין זיוון',loc:'קיבוץ עין זיוון',cat:'food',lat:33.09639,lng:35.79639,geo:'V',km:9.5,drive:14,indoor:'partial',kosher:false,baby:'ok',stroller:true,
+ hours:'מופיע כפתוח בעמוד "פתוח בגולן"',fri:true,eve:true,
+ tag:'בירה מהחבית ומשחקים לילדים',
+ why:'מתחם בילוי כפרי עם בירות מהחבית, נשנושים, פינות ישיבה מוצלות ומשחקים לילדים. מופיע כפעיל כרגיל בעמוד "פתוח בגולן" של תיירות גולן.',
+ winter:'מתחם פתוח — בגשם וברוח של דצמבר זו לא הבחירה. שמרו אותו ליום חמישי אחר הצהריים אם מתבהר.',
+ baby_t:'המשחקים לילדים מיועדים לגדולים ממנה, אבל מרחב פתוח לזחילה עם שמיכה עובד.',
+ src:'תיירות גולן — פתוח בגולן'},
+
+{id:'elka',name:'אלקע בר',loc:'עין זיוון / מצפה קוניטרה',cat:'indoor',lat:33.09639,lng:35.79639,geo:'V',km:9.5,drive:14,indoor:'partial',kosher:false,baby:'evening',stroller:true,
+ hours:'ערב · לבדוק לפני',fri:true,eve:true,
+ tag:'בר מקומי לערב זוגי',
+ why:'בר אוכל מקומי באווירה קיבוצית במצפה קוניטרה שליד עין זיוון.',
+ winter:'אופציה לערב אם מישהו שומר, או אם היא נרדמת בעגלה בשעה 19:00.',
+ baby_t:'לא מקום לתינוקת ערה. יציאה קצרה בלבד.',
+ src:'איפה אוכלים · תיירות גולן'},
+
+// ---------- 11–25 ----------
+{id:'bental-peak',name:'הר בנטל — תצפית ומוצב',loc:'ליד מרום גולן',cat:'nature',lat:33.128764,lng:35.785732,geo:'V',km:5.8,drive:9,indoor:'none',kosher:null,baby:'ok',stroller:false,
+ hours:'תצפית פתוחה · חינם',fri:true,eve:false,
+ insta:true,
+ tag:'תצפית עד דמשק · 1,165 מ׳',
+ why:'אחת התצפיות המרשימות בגולן: נוף פנורמי אל החרמון, רמת הגולן ועד דמשק, ומבוך השוחות של המוצב הסורי הנטוש שנפתח למבקרים.',
+ winter:'כאן בדיוק המקום שבו שלג קל משנה תמונה — וגם המקום הראשון שבו העלייה לפסגה נחסמת. ברוח של 1,165 מ׳ הקור מורגש כמו מינוס. 15 דקות בחוץ זה המקסימום.',
+ baby_t:'מנשא בלבד — השוחות הן לא מקום לעגלה. אם יש רוח חזקה, פשוט לצפות מהרכב בחניה.',
+ src:'תיירות גולן · ortal.net'},
+
+{id:'coffee-annan',name:'קופי ענן',loc:'פסגת הר בנטל',cat:'cafe',lat:33.128764,lng:35.785732,geo:'V',km:5.8,drive:9,indoor:'full',kosher:null,baby:'ok',stroller:true,
+ hours:'⚠️ לאמת טלפונית שפעיל לפני שעולים',fri:true,eve:false,
+ tag:'בית קפה בפסגה — עם סימן שאלה',
+ why:'בית הקפה שעל פסגת הר בנטל, עם ישיבה פנימית, קפה ופיצה טובה, מכירת יינות ומוצרי האזור, ונוף אל ישראל, סוריה ולבנון.',
+ winter:'שני סייגים אמיתיים: יש מקורות שמסמנים אותו כסגור, ובשלג הכביש לפסגה עלול להיחסם. אל תעלו בלי שיחת טלפון או אימות ב-Maps באותו בוקר — זו עלייה מיותרת בקור.',
+ baby_t:'אם פעיל — זו הישיבה המקורה היחידה בפסגה, ושווה הרבה כשקר.',
+ src:'wanderlog · lazafon'},
+
+{id:'kafka',name:'קפה קפקה · משק מלול',loc:'מושב שעל',cat:'cafe',lat:33.11667,lng:35.71833,geo:'V',km:8.6,drive:13,indoor:'partial',kosher:false,baby:'ok',stroller:true,
+ hours:'לבדוק שעות שישי מראש',fri:true,eve:false,phone:'053-611-4102',
+ insta:true,
+ tag:'שקשוקה ירוקה וכריכים · עגלת קפה מוקפדת',
+ why:'עגלת קפה פסטורלית במשק מלול שבמושב שעל: קפה מוקפד, שקשוקה ירוקה עם עשבי תיבול וגבינות, כריכים מעולים, מנות קלילות ואפילו יין ובירה — בתוך נוף גולני פתוח.',
+ winter:'עגלה, כלומר חשוף לרוח. ביום חמישי הבהיר — עצירת בוקר מצוינת. בגשם — לא.',
+ baby_t:'יש חניה ושירותים, וזה כבר הרבה באזור. שקשוקה היא מנה שהיא תאכל.',
+ src:'13TV · מעריב · איפה אוכלים'},
+
+{id:'saar',name:'מפל סער',loc:'כביש 99',cat:'nature',lat:33.2399,lng:35.7035,geo:'V',km:9.2,drive:20,indoor:'none',kosher:null,baby:'great',stroller:true,
+ hours:'חינם · כל שעות היום',fri:true,eve:false,
+ insta:true,
+ tag:'⭐ המפל הנגיש היחיד לעגלה — ובשיא זרימה',
+ why:'מפל בגובה כ-20 מ׳ בנחל סער, בין מג׳דל שמס לנמרוד. מסלול מעגלי קצר וקל של כחצי שעה מהחניה, כולל תצפית וחציית גשר מעל הנחל. הכניסה חופשית.',
+ winter:'זה בדיוק המפל שמתעורר רק אחרי רצף סערות — ואחרי השבוע הגשום ביותר בפתיחת עונה מזה 35 שנה הוא יזרום בעוצמה. בחורף הוא מרשים ורועם.',
+ baby_t:'אפשר להגיע עם עגלה עד מרפסת תצפית נגישה אחת, והשביל הקצר מהחניה מונגש. שימו לב: מעקות וכביש בקרבת מקום. המסלול הקווי מגשר הידידות — לא נגיש ולא בשבילכם.',
+ src:'תיירות גולן · מדרשת הגולן · שביליסט'},
+
+{id:'nimrod',name:'מבצר נמרוד',loc:'גן לאומי · כביש 989',cat:'nature',lat:33.252778,lng:35.714722,geo:'V',km:9.7,drive:21,indoor:'none',kosher:null,baby:'ok',stroller:false,
+ hours:'שעון חורף: א׳–ה׳ 8:00–16:00 · ו׳ 8:00–15:00',fri:true,eve:false,
+ tag:'המבצר הגדול בישראל מימי הביניים',
+ why:'מבצר מ-1228 בגובה 800 מ׳ עם תצפית 360° אל החרמון, עמק החולה, דרום לבנון ורמת הגולן. מגדלי שמירה, מאגרי מים ומעברים נסתרים.',
+ winter:'שילוב טבעי עם מפל סער באותה נסיעה (שניהם על ציר 99/989). באבנים רטובות ההליכה חלקה — נעליים עם אחיזה.',
+ baby_t:'מדרגות ואבנים — מנשא בלבד. אם ירד גשם באותו בוקר, דלגו: אבני בזלת רטובות ומדרון זו לא קומבינציה עם תינוקת.',
+ src:'רשות הטבע והגנים · כרמל'},
+
+{id:'birkat-ram',name:'בריכת רם',loc:'מסעדה',cat:'nature',lat:33.232528,lng:35.766333,geo:'V',km:5.9,drive:13,indoor:'none',kosher:null,baby:'great',stroller:true,
+ hours:'תצפית חופשית',fri:true,eve:false,
+ tag:'מכתש מים כחול בין הכפרים',
+ why:'בריכה טבעית בלוע געשי בין מסעדה למג׳דל שמס, אחת התצפיות היפות באזור — ונראית גם ממצפה נמרוד.',
+ winter:'עצירת 10 דקות בדרך לחרמון או למג׳דל שמס, אפשר כמעט מהרכב. בערפל חורפי זה יפהפה.',
+ baby_t:'עצירה בלי הליכה = הטיול האידיאלי לגיל הזה בחורף.',
+ src:'מדריכי גולן · ישראל היום'},
+
+{id:'ketifina',name:'קטיפינה',loc:'נווה אטי״ב',cat:'cafe',lat:33.26167,lng:35.74111,geo:'V',km:9.6,drive:20,indoor:'partial',kosher:null,baby:'ok',stroller:true,
+ hours:'לבדוק לפני — תלוי מזג אוויר',fri:true,eve:false,
+ tag:'עצירת קפה בדרך לחרמון',
+ why:'עגלת קפה קטנה וחביבה בנווה אטי״ב, נקודת עצירה נעימה במיוחד בדרך לחרמון.',
+ winter:'אם אתם עולים לחרמון ביום חמישי — זו העצירה להתחמם לפני או אחרי. נווה אטי״ב הוא מהמקומות הראשונים שנחסמים בשלג.',
+ baby_t:'עצירה טכנית: קפה חם, החתלה, ממשיכים.',
+ src:'עגלות קפה ישראל'},
+
+// ---------- 26–40 ----------
+{id:'hermon',name:'אתר החרמון',loc:'נווה אטי״ב · 1,600–2,040 מ׳',cat:'snow',lat:33.31389,lng:35.77056,geo:'V',km:15.0,drive:32,indoor:'partial',kosher:null,baby:'ok',stroller:false,
+ hours:'08:00–16:00 לפי מזג אוויר · כניסת רכבים עד 15:00 · רכישה מראש באתר בחורף',fri:true,eve:false,
+ insta:true,
+ tag:'❄️ השלג — אבל קראו את האותיות הקטנות',
+ why:'אתר הסקי היחיד בישראל, בגובה 1,600–2,040 מ׳, עם רכבל, מזחלות ושעשועי שלג.',
+ winter:'נכון לעכשיו: השלג הראשון ירד (כ-2 ס״מ במפלס התחתון), הקופות לעונת 2027 טרם נפתחו ואין מועד לפתיחתן, ובימים אלה האתר נפתח למבקרים בחינם 08:00–16:00 לפי תנאי מזג האוויר. עונת הגלישה לא נפתחה. הרכבל הפעיל לעלייה למפלס העליון הוא רכבל הכיסאות הפתוח.',
+ baby_t:'⚠️ רכבל כיסאות פתוח ב-2,000 מ׳ בדצמבר הוא לא לתינוקת בת שנה. המודל הנכון: לעלות למפלס התחתון, לגעת בשלג 20 דקות, לחזור לחום. אל תתכננו יום שלם.',
+ src:'skihermon.co.il · וואלה · ישראל היום'},
+
+{id:'nisan',name:'מסעדת ניסאן',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'ok',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'4.7 · 167 חוות דעת (טריפאדוויזר)',
+ tag:'⭐ מהדירוגים הגבוהים באזור',
+ why:'מסעדה ים-תיכונית במג׳דל שמס עם אחד הדירוגים הגבוהים והמבוססים באזור — 4.7 מתוך 5 על בסיס 167 חוות דעת.',
+ winter:'מג׳דל שמס היא הכפר הגבוה בישראל; ביום בהיר הנסיעה עצמה שווה את זה. בגשם כבד — לא.',
+ baby_t:'מנות לשיתוף, פיתות וסלטים. סביר איתה אם מגיעים מוקדם.',
+ src:'טריפאדוויזר'},
+
+{id:'alyasmeen',name:'אל יאסמין',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'ok',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'4.7 · 98 חוות דעת (טריפאדוויזר)',
+ tag:'⭐ אוכל דרוזי אותנטי בשפע',
+ why:'מסעדה מזרחית במג׳דל שמס, מדורגת 4.7 בטריפאדוויזר. הביקורות מדברות על אווירה מיוחדת, הגשה יפה ואוכל אותנטי בשפע.',
+ winter:'ארוחה דרוזית חמה ביום קר היא בדיוק מה שהגולן יודע לעשות בחורף.',
+ baby_t:'מזה כמות אוכל שמאפשרת להאכיל אותה מהשולחן בלי להזמין לה כלום.',
+ src:'טריפאדוויזר · Rest'},
+
+{id:'greenapple',name:'Green Apple B&C',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'evening',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'4.6 · 135 חוות דעת (טריפאדוויזר)',
+ tag:'גסטרופאב אירופאי',
+ why:'גסטרופאב אירופאי במג׳דל שמס, 4.6 מתוך 5 ב-135 חוות דעת: מקום יפה, צוות מקצועי ואוכל טעים.',
+ winter:'אווירת פאב חם בכפר הגבוה בישראל — אופציה טובה לערב זוגי אם מישהו שומר.',
+ baby_t:'פאב בערב זה לא מקום לתינוקת. שימרו לצהריים או לפעם אחרת.',
+ src:'טריפאדוויזר'},
+
+{id:'mixto',name:'מסעדת מיקסטו',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'לבדוק לפני · פתוח בשבת',fri:true,eve:true,rating:'5.0 (מדגם קטן) · Rest',
+ tag:'יש תפריט ילדים ונגישות',
+ why:'מסעדה כפרית בלב הטבע בין מטעי התפוחים והדובדבנים של מג׳דל שמס, עם שני ברים בנויים מגזעי עץ, מזרקת מים והרבה ירוק. מצוינת עם תפריט ילדים, נגישות ואפשרות הזמנה מראש.',
+ winter:'מבין כל מסעדות מג׳דל שמס זו שמסומנת מפורשות כבעלת תפריט ילדים ונגישות — מה שבדיוק מה שאתם צריכים.',
+ baby_t:'תפריט ילדים + נגישות = הבחירה הנכונה שלכם במג׳דל שמס.',
+ src:'תיירות גולן · Rest'},
+
+{id:'brewhouse',name:'ברוהאוס הגולן',loc:'קצרין · מתחם קסם הגולן',cat:'food',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'מופיע א׳–ש׳ 11:00–22:00 · לאמת',fri:true,eve:true,rating:'4.0 · 216 חוות דעת',phone:'04-696-1311',
+ tag:'מבשלת בירה ביתית ותבשילי קדירה',
+ why:'מבשלת בירות ביתיות טריות עם תפריט בשרים: תבשילי קדירה, נקניקיות בבירה, בשרים מיושנים, דגים, מרקים וקינוחים. 4.0 על בסיס 216 חוות דעת — מדגם רציני.',
+ winter:'תבשיל קדירה ובירה שחורה ביום של 5 מעלות. זה גם מתחם מקורה גדול, מה שאומר שגשם לא הורס את הביקור.',
+ baby_t:'מתחם גדול, מרקים, ושכנות לקסם הגולן — אפשר לעשות שני דברים בנסיעה אחת.',
+ src:'ROL · טריפאדוויזר'},
+
+{id:'kesem',name:'קסם הגולן',loc:'קצרין',cat:'indoor',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:null,baby:'ok',stroller:true,
+ hours:'לבדוק הקרנות לפני',fri:true,eve:false,
+ tag:'מיצג רב-חושי על מסך 180°',
+ why:'מתחם מקורה בקצרין שמקרין סרט רב-חושי מרהיב על הגולן, על מסך של 180 מעלות — שומעים, נושמים, מריחים ומרגישים את הגולן.',
+ winter:'אחד ממקומות הגשם הקלאסיים של האזור, ומקורה לחלוטין.',
+ baby_t:'⚠️ רעש וחושך — אפשרי שלא תאהב. אם היא רגישה לרעש, דלגו.',
+ src:'Tip4trip · גליל גולן'},
+
+{id:'golan-winery',name:'יקב רמת הגולן · מרכז מבקרים',loc:'קצרין',cat:'winery',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:true,baby:'ok',stroller:true,
+ hours:'סיורים וטעימות · בתיאום מראש',fri:true,eve:false,
+ tag:'היקב הגדול של האזור',
+ why:'מרכז מבקרים מרשים עם סיורים מודרכים וטעימות יין מקצועיות — הצד ה"גדול" והמוסדי של יין הגולן, בניגוד לבוטיקים של עין זיוון.',
+ winter:'מקורה, מסודר, ועובד גם בגשם. שווה לשלב עם ברוהאוס או קסם הגולן באותה נסיעה לקצרין.',
+ baby_t:'סיור מודרך קשה איתה. טעימה בבר עובד.',
+ src:'מדרשת הגולן'},
+
+{id:'ayit',name:'מפל עיט',loc:'דרום הגולן · ליד אניעם',cat:'nature',lat:32.925,lng:35.745,geo:'A',km:28.4,drive:42,indoor:'none',kosher:null,baby:'ok',stroller:false,
+ hours:'חינם',fri:true,eve:false,
+ tag:'מפל בזלת נגיש וידידותי למשפחות',
+ why:'מפל מרשים הנופל בבת אחת לקניון עמוק וחושף קירות משושים מרהיבים. מופיע כנגיש וידידותי במיוחד למשפחות, ומומלץ בייחוד בימי החורף הקרים והגשומים כשהוא זורם במלוא הדרו.',
+ winter:'אחרי השבוע הזה הוא בשיא. אבל 55 דקות מאל-רום — רק אם אתם מתכננים יום שלם בדרום הגולן.',
+ baby_t:'התצפית קרובה לחניה; ההליכה למפלים העליונים והתחתונים יחד היא כ-3 ק״מ — לא איתה.',
+ src:'מדריכי חורף · קשת יונתן'},
+
+{id:'ein-keshatot',name:'אתר מורשת עין קשתות',loc:'דרום הגולן',cat:'nature',lat:32.89,lng:35.715,geo:'A',km:32.6,drive:48,indoor:'partial',kosher:null,baby:'ok',stroller:true,
+ hours:'סיורים מודרכים · בחנוכה פעילויות 7–9.12 בין 11:00–14:00',fri:false,eve:false,
+ tag:'בית כנסת משוחזר + אירועי חנוכה',
+ why:'אתר מורשת לאומית עם בית כנסת משוחזר מתקופת המשנה ותצפית אל הכנרת. בחנוכה 2026: סיורים מודרכים בכפר היהודי הקדום, סדנאות מלאכה וקומזיץ מוזיקלי סביב המדורה ליד המעיין (בכפוף למזג האוויר).',
+ winter:'אירועי החנוכה שם מתקיימים 7–9 בדצמבר — כלומר רביעי הוא היום האחרון. בגשם רובם יבוטלו.',
+ baby_t:'מדורה וקומזיץ זה דווקא כן בגיל הזה, אם לא יורד גשם.',
+ src:'וואלה · תיירות גולן'},
+
+// ---------- 41–50 ----------
+{id:'moshvutz',name:'מושבוצ',loc:'מושב רמות',cat:'food',lat:32.84944,lng:35.6675,geo:'V',km:38.0,drive:56,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'4.5 · 601 חוות דעת (טריפאדוויזר) — הדירוג המבוסס באזור',
+ tag:'⭐⭐ הדירוג החזק ביותר בכל רמת הגולן',
+ why:'מסעדה ישראלית במושב רמות המתמחה בבשרים, דגים ואוכל ים-תיכוני. 4.5 מתוך 5 על בסיס 601 חוות דעת — המדגם הגדול ביותר באזור, עם ציונים גבוהים על החוויה והשירות.',
+ winter:'56 דקות נסיעה. מצדיק את עצמו רק אם זו ארוחת הצהריים המרכזית של יום חמישי בדרום הגולן, או בדרך הביתה בשישי.',
+ baby_t:'מסעדה גדולה ומסודרת — מהסוג שבאמת מוכן לתינוקות.',
+ src:'טריפאדוויזר · טיולי'},
+
+{id:'moise',name:'קפה מוייז',loc:'מושב רמות',cat:'cafe',lat:32.84944,lng:35.6675,geo:'V',km:38.0,drive:56,indoor:'partial',kosher:true,baby:'great',stroller:true,
+ hours:'א׳–ו׳ 9:00–14:00 · שבת סגור',fri:true,eve:false,
+ insta:true,
+ tag:'⭐ זכתה בתואר עגלת הקפה הטובה בארץ',
+ why:'עגלת קפה משפחתית וכשרה במושב רמות, על מצוק המשקיף לכינרת, שזכתה בתואר עגלת הקפה הטובה בארץ. ממליצים על הכריכים, המאפים ומיץ התפוזים הסחוט. יש גם מתחם לול ארט וסדנאות.',
+ winter:'הנוף לכינרת ביום בהיר אחרי סערה הוא מהדברים היפים בארץ. שעות: עד 14:00 בלבד — כולל שישי.',
+ baby_t:'שילוב מנצח בדרך הביתה בשישי: קפה טוב, נוף, ונסיעה שבה היא ישנה.',
+ src:'TikTok eretz_dagan · 13TV · עגלות קפה ישראל'},
+
+{id:'rico',name:'קפה ריקו',loc:'מושב כנף',cat:'cafe',lat:32.8667,lng:35.6833,geo:'A',km:35.7,drive:53,indoor:'partial',kosher:false,baby:'ok',stroller:true,
+ hours:'מופיע שישי–שבת 8:00–14:00',fri:true,eve:false,
+ tag:'עגלת קפה חדשה בכנף',
+ why:'עגלת קפה שנפתחה במושב כנף על ידי תאיר וינסיחר. קפה חינם לחיילים במדים.',
+ winter:'עצירה בדרך לדרום הגולן או בדרך הביתה. חשוף — תלוי מזג אוויר.',
+ baby_t:'עצירה קצרה בלבד.',
+ src:'13TV'},
+
+{id:'natur',name:'מחלבת נטור',loc:'מושב נטור',cat:'food',lat:32.85333,lng:35.75361,geo:'V',km:36.3,drive:53,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'מופיע כפתוח בשישי',fri:true,eve:false,rating:'5.0 (מדגם קטן) · Rest',
+ tag:'מסעדה כפרית חלבית וגבינות',
+ why:'מחלבה עם מסעדה כפרית ובית קפה חלבי כשר ברמת הגולן.',
+ winter:'גבינות חמות ואוכל חלבי ביום קר. מופיע ברשימת המסעדות הפתוחות בשישי בגולן.',
+ baby_t:'אוכל חלבי זה האוכל הכי פשוט להאכיל בת שנה.',
+ src:'Rest'},
+// ===== ADDED: round 2 — Google ratings + reels =====
+{id:'conpapa',name:'קונפאפא (פודטראק)',loc:'קיבוץ מרום גולן',cat:'food',lat:33.13333,lng:35.77583,geo:'V',km:5.1,drive:8,indoor:'partial',kosher:true,baby:'great',stroller:true,
+ hours:'שישי 12:00–16:30 · באמצע השבוע לבדוק',fri:true,eve:false,
+ tag:'המבורגרים ונקניקיות כשרים',
+ why:'פודטראק בשרי כשר בלב מרום גולן, שהמנות בו נקראות על שם האנשים שהעניקו לבעלים את ההשראה. סגור בשבת.',
+ winter:'מופיע ברשימת המקומות הפתוחים בשישי בגולן — 12:00 עד 16:30, מה שהופך אותו לפתרון צהריים אמיתי ליום שישי.',
+ baby_t:'אוכל מהיר שאפשר לקחת לרכב אם מזג האוויר מתדרדר.',
+ src:'איפה אוכלים · israel.com'},
+
+{id:'lavender-sade',name:'חוות הלבנדר של רות שדה',loc:'עין זיוון',cat:'indoor',lat:33.09639,lng:35.79639,geo:'V',km:9.5,drive:14,indoor:'partial',kosher:null,baby:'ok',stroller:true,
+ hours:'בתיאום מראש',fri:false,eve:false,
+ tag:'שמנים, סבונים ותערובות ארומטיות',
+ why:'רות שדה, חקלאית מקומית, מגדלת לבנדר ומפיקה מפרחיו שמנים, סבונים ותערובות ארומטיות. מופיעה ברשימת חמשת המקומות שחייבים לבקר בצפון הגולן.',
+ winter:'⚠️ עונת הפריחה היא סוף מאי עד סוף יולי — בדצמבר לא תראו שדות סגולים. שווה רק אם מעניין אתכם החלק של המוצרים והסדנה, ובתיאום מראש.',
+ baby_t:'ריחות חזקים ובקבוקים שבירים. לא פעילות לבת שנה.',
+ src:'telshifonwinery.co.il · mako'},
+
+// --- מג׳דל שמס: אשכול האוכל הגדול ---
+{id:'abu-jabel',name:'ממתקי אבו ג׳בל',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'כל ימות השבוע 09:30–21:30',fri:true,eve:true,insta:true,
+ tag:'🔥 הכנאפה שרבים קוראים לה הטובה בארץ',
+ why:'חנות ממתקים דרוזית ותיקה שהיא תחנת חובה: כנאפה חמה וטרייה, בקלאווה וסחלב. שערות הקדאיף מיוצרות במקום, והטריות מורגשת. אפשר גם לקנות מגש כנאפה קפוא להכנה בבית — מנה זוגית כ-60 ₪, משפחתית כ-100 ₪ וענקית כ-120 ₪, עם הסירופ והפיסטוק בצד.',
+ winter:'כנאפה חמה ביום של 5 מעלות היא בדיוק הסיבה לנסוע למג׳דל שמס בדצמבר. שעות ארוכות — עד 21:30 כל יום — כך שזה עובד גם בערב.',
+ baby_t:'מתוק מאוד, אבל פנים חמים וריח מדהים. מגש קפוא הביתה זו המזכרת הטובה ביותר מהטיול.',
+ src:'ynet · להרשים · Photour'},
+
+{id:'saj-tent',name:'פיתות דרוזיות על הסאג׳ (אוהל מחומם)',loc:'מג׳דל שמס · הרחוב הראשי',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'שעות הפעילות של הרחוב הראשי',fri:true,eve:false,insta:true,
+ tag:'⭐ הפריט הכי חורפי בכל הרשימה',
+ why:'מעבר לכביש מאבו ג׳בל, בתוך אוהל מחומם בתנור עצים, מכינה סאניה פיתות דרוזיות על הסאג׳ — מרוחות בגבינת לבנה חמצמצה ועם הרבה זעתר.',
+ winter:'אוהל מחומם בתנור עצים, פיתה חמה מהסאג׳ ותה. אם יש דבר אחד שבנוי בשביל דצמבר בגולן, זה זה.',
+ baby_t:'פיתה חמה ולבנה — אוכל פשוט שבת שנה אוכלת, במקום חם וסגור.',
+ src:'Photour'},
+
+{id:'birkat-ram-rest',name:'מסעדת ברכת רם',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'ok',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'5.0 · 5 חוות דעת (טריפאדוויזר)',phone:'04-698-1638',
+ tag:'אותנטי + מודרני, עם נוף',
+ why:'מסעדה בצפון הגולן שמשלבת אוכל אותנטי עם מנות מודרניות ומתוחכמות. הביקורות מציינות שירות אדיב, אוכל מצוין ונוף מקסים.',
+ winter:'אפשר לשלב עם עצירה בבריכת רם עצמה, שנמצאת שם ממש.',
+ baby_t:'מדגם ביקורות קטן — שווה שיחת טלפון לבדוק עומס וכיסא תינוק.',
+ src:'טריפאדוויזר · 2eat'},
+
+{id:'savra',name:'Savra Restaurant',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'evening',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'4.7 · 14 חוות דעת (טריפאדוויזר)',
+ tag:'סטייקים ובר, עיצוב מוקפד',
+ why:'מסעדת סטייקים ובר במג׳דל שמס. הביקורות: מקום מקסים, מעוצב וטעים.',
+ winter:'אופציה לערב זוגי אם מצליחים לסדר שמרטפות, או לצהריים מוקדמים.',
+ baby_t:'סטייקים ובר — לא הסביבה שלה. לצהריים זה עובד יותר טוב.',
+ src:'טריפאדוויזר'},
+
+{id:'burger-place',name:'The Burger Place',loc:'מג׳דל שמס',cat:'food',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'מופיע א׳–ש׳ 11:00–03:00 · לאמת',fri:true,eve:true,rating:'4.5 · 28 חוות דעת (טריפאדוויזר)',
+ tag:'המבורגרייה של שלושה אחים מהכפר',
+ why:'המבורגרייה טרנדית של חבר׳ה צעירים מהכפר, עם מנות ספיישל כמו המבורגר אנטריקוט והמבורגר מעושן ומבחר תוספות רחב. הביקורות משבחות את האוכל ומסתייגות מהשירות ("שירות לא יעיל").',
+ winter:'שעות ארוכות מאוד — אחד המקומות הבודדים באזור שפתוח עד הלילה.',
+ baby_t:'המבורגר וצ׳יפס זה פתרון בטוח. שימו לב: בשישי-שבת מג׳דל שמס עמוסה ויש תורים בצהריים — הקדימו או אחרו.',
+ src:'טריפאדוויזר · mako'},
+
+{id:'westside',name:'West Side Cafe',loc:'מג׳דל שמס',cat:'cafe',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'7 ימים בשבוע 09:00–24:00 · ארוחת בוקר כ-35–40 ₪',fri:true,eve:true,
+ tag:'ארוחת בוקר בכפר הגבוה בישראל',
+ why:'בית קפה במג׳דל שמס שפתוח שבעה ימים בשבוע מ-9:00 עד חצות, עם ארוחת בוקר בכ-35–40 ₪ או סתם קפה.',
+ winter:'השעות הארוכות הופכות אותו לרשת ביטחון: כמעט בכל שעה שתגיעו למג׳דל שמס הוא פתוח.',
+ baby_t:'ארוחת בוקר מוקדמת לפני שהכפר מתמלא — הזמן הטוב ביותר איתה.',
+ src:'ynet'},
+
+{id:'golan-bakery',name:'מאפיית הגולן',loc:'מג׳דל שמס',cat:'cafe',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'ok',stroller:true,
+ hours:'א׳–ש׳ 04:30–10:30 בלבד',fri:true,eve:false,phone:'052-740-5333',
+ tag:'מאפייה שסוגרת ב-10:30 בבוקר',
+ why:'מאפיית בוטיק במג׳דל שמס שהופיעה ברשימת ההמלצות של הצפון. פתוחה כל יום — אבל רק מ-04:30 עד 10:30.',
+ winter:'אם אתם יוצאים מוקדם ביום חמישי לכיוון החרמון/מפל סער — זו עצירת הבוקר. אחרי 10:30 אין על מה לדבר.',
+ baby_t:'take-away. מאפה חם ברכב בדרך.',
+ src:'ישראל היום'},
+
+{id:'knafeh-tour',name:'סדנת כנאפה וסיור קולינרי דרוזי',loc:'מג׳דל שמס',cat:'indoor',lat:33.26778,lng:35.76944,geo:'V',km:9.8,drive:21,indoor:'full',kosher:false,baby:'ok',stroller:true,
+ hours:'בהזמנה מראש · סדנה כ-שעה · סיור מלא 3–4 שעות',fri:true,eve:false,insta:true,
+ tag:'⭐ הבילוי הכי מקורה ומקומי שיש',
+ why:'סדנה מעשית בכפר מג׳דל שמס שבה מכינים כנאפה משערות קדאיף דקיקות ולומדים איך עושים את הבקלאווה "קן לציפור" — כשעה של פעילות. יש גם סיורים מלאים של 3–4 שעות: שוק מקומי, מאפייה, סדנאות אמנים וארוחה דרוזית ביתית בבית של משפחה מקומית.',
+ winter:'בדיוק הפעילות שאתם צריכים ליום גשום או לשישי בבוקר: מקורה, חווייתית, ולא תלויה במזג אוויר. מצוין גם ששעת פעילות אחת מתאימה לקצב של תינוקת.',
+ baby_t:'שעה בפנים, ריח של סירופ, ואפשר להאכיל אותה מהתוצר. עדיף הסדנה הקצרה ולא הסיור של 4 שעות.',
+ src:'להרשים · weekend · mako'},
+
+// --- קצרין: אשכול מקורה ---
+{id:'olea',name:'בית הבד של הגולן — Olea Essence',loc:'קצרין · אזור התעשייה',cat:'indoor',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:true,baby:'great',stroller:true,
+ hours:'א׳–ה׳ 09:00–18:00 · ו׳ 09:00–16:00 · שבת סגור',fri:true,eve:false,phone:'04-685-0023',
+ tag:'⭐ מרכז מבקרים מקורה · סיור 40 דקות',
+ why:'במבנה בזלת מרשים עם קשתות עתיקות, מרכז מבקרים שמוקדש לעולם הזית: סרט חווייתי, התנסות מעשית בהכנת סבון זיתים, ביקור במעבדה, טעימות שמנים וחנות בוטיק של מוצרי טיפוח. הסיור כ-40 דקות ומתאים ליחידים ולמשפחות.',
+ winter:'אם רביעי יוצא גשום לגמרי וממילא אתם מחליטים לנסוע — זה היעד: 100% בפנים, סיור קצר שמתאים לקצב שלכם, ושעות פתיחה ארוכות כולל שישי עד 16:00.',
+ baby_t:'40 דקות מודרכות עם משהו לגעת בו (הסבון) — מדויק לגיל הזה.',
+ src:'תיירות גולן · oleaessence.com'},
+
+{id:'rak-humus',name:'רק חומוס',loc:'קצרין',cat:'food',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'צהריים · לבדוק לפני',fri:true,eve:false,rating:'4.8 · 21 חוות דעת (טריפאדוויזר)',
+ tag:'⭐ אחד הדירוגים הגבוהים בגולן',
+ why:'חומוסייה בקצרין עם 4.8 מתוך 5 בטריפאדוויזר. הביקורות מדברות על "מקום של חוויה שאין רבים כאלה" ועל אוכל איכותי ואווירה.',
+ winter:'שילוב מצוין עם בית הבד או ברוהאוס באותה נסיעה לקצרין — שניהם במרחק דקות.',
+ baby_t:'חומוס חם ופיתה. הכי פשוט שיש.',
+ src:'טריפאדוויזר'},
+
+{id:'happiness-farm',name:'חוות האושר — רכיבה וגן חי',loc:'קצרין',cat:'nature',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'partial',kosher:null,baby:'great',stroller:true,
+ hours:'בתיאום מראש',fri:true,eve:false,rating:'★ 4.8 · 470 ביקורות בגוגל — המדורג הגבוה באזור',
+ tag:'⭐⭐ הדירוג הגבוה ביותר שמצאתי בגולן',
+ why:'חוות סוסים בקצרין עם שיעורי רכיבה, טיולי רכיבה בכל רחבי רמת הגולן (מנחל זוויתן ועד שרידי כפרים סוריים) — ו<strong>גן חי לילדים</strong>. 4.8 מתוך 5 לפי 470 ביקורות בגוגל, המדגם החזק ביותר שמצאתי באזור.',
+ winter:'שיעורי הרכיבה מגיל 6 ומעלה, כלומר הרכיבה לא בשבילה — אבל הגן החי כן, והוא הסיבה לבוא.',
+ baby_t:'גן חי = הדבר שבת שנה באמת תזכור מהטיול. בגשם כבד לדלג, בחמישי הבהיר זה מעולה.',
+ src:'GoNorth (דירוג גוגל, נבדק 28.9.2026)'},
+
+{id:'golani-distillery',name:'מזקקת גולני (מזקקת רמת הגולן)',loc:'קצרין',cat:'winery',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:null,baby:'evening',stroller:true,
+ hours:'סיורים בתיאום מראש',fri:false,eve:false,
+ tag:'הוויסקי הישראלי הראשון',
+ why:'המזקקה של דיוויד ציבל בקצרין, שהוציאה ב-2016 את הוויסקי הישראלי הראשון — מיושן בחביות יין של יקבי רמת הגולן השכנים. מייצרים גם ליקר ויסקי בטעם דבש ומייפל, ברנדי, ג׳ין, אבסינת וערק.',
+ winter:'משהו אחר לגמרי מעוד טעימת יין. בדצמבר ויסקי עובד טוב יותר ממילא.',
+ baby_t:'לא פעילות איתה. זה לחצי שעה של אחד מכם, או לפעם אחרת.',
+ src:'JPost · כיפה'},
+
+{id:'beer-bazelet',name:'בירה בזלת — מבשלת הגולן',loc:'קצרין',cat:'food',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:null,baby:'ok',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,
+ tag:'מבשלת בירה מקומית',
+ why:'מבשלת הבירה של הגולן בקצרין, במרחק כ-1.6 ק״מ מחוות האושר וכ-1.7 ק״מ מבית הבד — שלושה דברים בנסיעה אחת.',
+ winter:'בירה מקומית במקום מקורה. אפשרות הגיונית לצהריים או ערב בקצרין.',
+ baby_t:'תלוי אווירה — שווה לשאול בטלפון אם זה פאב או מקום לשבת עם ילדים.',
+ src:'GoNorth · כפר קצרין'},
+
+{id:'meat-shos',name:'Meat Shos (מיטשוס)',loc:'קצרין',cat:'food',lat:32.992,lng:35.691,geo:'V',km:22.1,drive:33,indoor:'full',kosher:null,baby:'ok',stroller:true,
+ hours:'לבדוק לפני',fri:false,eve:true,rating:'4.1 · 104 חוות דעת (טריפאדוויזר)',
+ tag:'מסעדת הבשר הוותיקה של הגולן',
+ why:'אחת ממסעדות הבשר הוותיקות והמוכרות ברמת הגולן. הביקורות: "בשר טוב ואיכותי". 4.1 על בסיס 104 חוות דעת.',
+ winter:'מופיע כסגור בימי שישי בחלק מהמקורות — לאמת לפני.',
+ baby_t:'מסעדת בשרים קלאסית; עובד איתה בשעה מוקדמת.',
+ src:'טריפאדוויזר · mako'},
+
+{id:'jordan-park',name:'פארק הירדן — המסלול הירוק',loc:'מרכז הגולן',cat:'nature',lat:32.9,lng:35.63,geo:'A',km:33.8,drive:50,indoor:'none',kosher:null,baby:'great',stroller:true,
+ hours:'שעות הגן · בתשלום',fri:true,eve:false,
+ tag:'⭐ המסלול המונגש היחיד שמתאים לעגלה באמת',
+ why:'מסלול טיול מונגש לאורך הירדן השוצף: ליהנות מעוצמת המים ומצמחיית הנחל הייחודית מבלי להתלכלך בבוץ. מופיע בראש רשימות אטרקציות החורף של הגולן.',
+ winter:'זה בדיוק המסלול שנבנה בשביל חורף: הירדן בשיא זרימתו, שביל סלול, ואפס בוץ. היתרון הגדול שלו על כל מפל אחר באזור.',
+ baby_t:'עגלה עובדת כאן. אם יש יום אחד שבו אתם רוצים לטייל בטבע בלי מנשא — זה הוא.',
+ src:'mako · familytrips'},
+
+// --- דרום ומרכז הגולן: דירוגים גבוהים ---
+{id:'ein-nashut',name:'יקב עין נשוט · בל עפרי',loc:'מושב קדמת צבי',cat:'winery',lat:33.03028,lng:35.69889,geo:'V',km:17.9,drive:26,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'בתיאום מראש',fri:true,eve:false,rating:'4.8 · 44 חוות דעת (טריפאדוויזר)',
+ tag:'⭐ יקב + מגבנת עיזים + גלריה במקום אחד',
+ why:'חווה תיירותית אקולוגית במושב קדמת צבי: יקב עין נשוט, מגבנת גבינות צאן, גלריית אמנות ומסעדה. מציעה סיורים וסדנאות סביב עולמות הלחם, היין והזית. 4.8 בטריפאדוויזר על בסיס 44 חוות דעת.',
+ winter:'שלוש אטרקציות בכתובת אחת זה יתרון עצום ביום קר — לא צריך לצאת ולהיכנס לרכב.',
+ baby_t:'גבינות, לחם וחיות משק. חווה מתאימה לה יותר מיקב "רגיל".',
+ src:'טריפאדוויזר · GoNorth · טיולי'},
+
+{id:'samsam',name:'סמסם',loc:'מושב קדמת צבי',cat:'cafe',lat:33.03028,lng:35.69889,geo:'V',km:17.9,drive:26,indoor:'partial',kosher:null,baby:'ok',stroller:true,
+ hours:'מופיע כסגור בחלק מהימים — לבדוק',fri:true,eve:false,rating:'5.0 · מדגם קטן (טריפאדוויזר)',
+ tag:'בית קפה ומאפים בקדמת צבי',
+ why:'בית קפה ומאפים בקדמת צבי שמופיע בטריפאדוויזר עם דירוג מלא (מדגם קטן) ומוזכר בכתבות טיולים לגולן כעצירה שווה.',
+ winter:'באותו מושב של יקב עין נשוט — אפשר לחבר.',
+ baby_t:'עצירת מאפה. לא יותר.',
+ src:'טריפאדוויזר · 4X4'},
+
+{id:'invito',name:'Invito',loc:'חד נס',cat:'food',lat:32.9283,lng:35.6417,geo:'A',km:30.4,drive:45,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'4.8 · 18 חוות דעת (טריפאדוויזר)',
+ tag:'⭐ האיטלקייה המדורגת של הגולן',
+ why:'מסעדה איטלקית ופיצרייה בחד נס, המדורגת הגבוהה ביותר בקטגוריה האיטלקית של רמת הגולן — 4.8 מתוך 5.',
+ winter:'פסטה ופיצה ביום קר, בדרך הביתה או ביום של דרום הגולן.',
+ baby_t:'פסטה חמה היא המנה האולטימטיבית לבת שנה.',
+ src:'טריפאדוויזר'},
+
+{id:'dudis',name:'דודיס',loc:'גבעת יואב',cat:'food',lat:32.79806,lng:35.68083,geo:'V',km:43.2,drive:64,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,rating:'4.1 · 42 חוות דעת (טריפאדוויזר)',
+ tag:'דיינר משפחתי עם אווירה',
+ why:'דיינר ישראלי בגבעת יואב. הביקורות: "אווירה נעימה, מוזיקה טובה", "מסעדה עם חום אנושי".',
+ winter:'אם אתם עושים יום בדרום הגולן — זו עצירת הצהריים.',
+ baby_t:'דיינר = תפריט פשוט וסבלנות לילדים.',
+ src:'טריפאדוויזר'},
+
+{id:'moulin',name:'מולאן פטיסרי',loc:'גבעת יואב',cat:'cafe',lat:32.79806,lng:35.68083,geo:'V',km:43.2,drive:64,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:false,
+ tag:'בית קפה מול נוף הכנרת',
+ why:'פטיסרי ובית קפה בגבעת יואב, מול נוף הכנרת — מופיע ברשימות "איפה אוכלים" של תיירות גולן.',
+ winter:'נוף הכנרת ביום בהיר אחרי סערה, מתוך מקום מקורה. שילוב טוב.',
+ baby_t:'מאפה, קפה, נוף. פשוט ועובד.',
+ src:'תיירות גולן · איפה אוכלים'},
+
+{id:'ziegel',name:'זיגל',loc:'אניעם',cat:'food',lat:32.95778,lng:35.74028,geo:'V',km:24.8,drive:37,indoor:'full',kosher:true,baby:'ok',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:true,
+ tag:'בשרים כשר למהדרין',
+ why:'מסעדת בשרים איכותית כשרה למהדרין באניעם, מתאימה לזוגות, משפחות וקבוצות.',
+ winter:'אם אתם ממילא בכפר האמנים אניעם, זו האופציה הכשרה הטובה שם.',
+ baby_t:'מסעדת בשרים מסודרת. הזמנה מראש.',
+ src:'טיולי'},
+
+{id:'aniam',name:'כפר האמנים אניעם',loc:'אניעם · מרכז הגולן',cat:'indoor',lat:32.95778,lng:35.74028,geo:'V',km:24.8,drive:37,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'סדנאות וגלריות · לבדוק פעילות',fri:true,eve:false,
+ tag:'גלריות וסדנאות יצירה',
+ why:'כפר אמנים עם גלריות וסדנאות: אומן גלריה, סדנאות יצירה ואירועים. מופיע בלוח האירועים של תיירות גולן גם בחורף.',
+ winter:'גלריות וסדנאות הן תוכנית גשם קלאסית. 55 דקות זה הרבה — רק אם אתם עושים ממילא יום במרכז הגולן.',
+ baby_t:'גלריות עם חפצים שבירים דורשות שתי ידיים. סדנה שבה אתם יוצרים עובדת טוב יותר.',
+ src:'תיירות גולן'},
+// ===== ADDED: round 3 =====
+{id:'bula',name:'בולה בייקרי',loc:'קצרין · קצרין העתיקה',cat:'cafe',lat:32.9975,lng:35.6950,geo:'A',km:21.4,drive:32,indoor:'partial',kosher:true,baby:'great',stroller:true,
+ hours:'לבדוק לפני — עגלה, שעות משתנות',fri:true,eve:false,insta:true,
+ tag:'עגלת קפה כשרה בין שרידי בית כנסת תלמודי',
+ why:'עגלת קפה וקונדיטוריה כשרה שיושבת בקצה הכפר התלמודי בקצרין, מוקפת בשרידים העתיקים של בית הכנסת התלמודי. בתפריט מאפים מתוקים ומלוחים, פוקאצ׳ה וסלטים. העגלה נבנתה בידי הזוג שמפעיל אותה, והשם "בולה" הוא הכינוי של הבת שלהם — ובפולנית גם לחמנייה קטנה.',
+ winter:'עגלה, כלומר הישיבה בחוץ. המיקום בין האבנים העתיקות הוא מה שעושה אותה — וזה בדיוק מה שלא נעים בגשם. 32 דקות נסיעה, אז רק כחלק מיום בקצרין.',
+ baby_t:'מרחב פתוח בין שרידים — יפה, אבל אבנים לא יציבות ואין איפה להתחמם. ביום בהיר בלבד.',
+ src:'שישי בגולן · TikTok'},
+
+{id:'masade-knafeh',name:'הכנאפה של מסעדה (ממתקי מסעדה / אבו זיד)',loc:'מסעדה · הכביש הראשי (98)',cat:'food',lat:33.2280,lng:35.7580,geo:'A',km:5.5,drive:12,indoor:'full',kosher:false,baby:'great',stroller:true,
+ hours:'ממתקי מסעדה: מופיע כפתוח עד 21:00 · לאמת',fri:true,eve:true,insta:true,phone:'04-687-1515',
+ tag:'⭐ הכנאפה הקרובה אליכם — 12 דק׳, לא 21',
+ why:'בכפר הדרוזי מסעדה, על הכביש הראשי (כביש 98), יש אשכול כנאפיות ותיקות. בסקירה שבחנה את כל הכנאפיות בכפר, <strong>ממתקי אבו זיד</strong> קיבלו את הציון המלא ו<strong>ממתקי מסעדה (אבו ג׳בל)</strong> מעט פחות — שניהם מתוארים כקלאסיקה של צפון רמת הגולן. מדריכי טיולים שולחים לכנאפה כאן אחרי ארוחה במסעדת נידאל או ביטלס שבאותו כפר.',
+ winter:'זו התגלית המעשית: מסעדה היא 12 דקות מאל-רום — חצי מהדרך למג׳דל שמס. כנאפה חמה בערב חורפי בלי לנסוע 20 דקות לכל כיוון.',
+ baby_t:'חנות ממתקים קטנה וחמה, נכנסים ויוצאים. אם אתם ממילא בבריכת רם (13 דק׳) — זה אותו כפר.',
+ src:'בלוג הכנאפה של ארנון · OUTPANEL · נטע מטיילת'},
+
+{id:'bental-pool',name:'מאגר בנטל — המים החמים',loc:'ליד מרום גולן',cat:'nature',lat:33.1450,lng:35.7920,geo:'A',km:4.3,drive:6,indoor:'none',kosher:null,baby:'evening',stroller:false,
+ hours:'ללא שעות · חינם · הזרימה אינה קבועה',fri:true,eve:false,insta:true,
+ tag:'🚩 הכוכב של הריאלס — ולא בטיול הזה',
+ why:'מאגר מים בצפון הרמה שאליו מוזרם מים מצינור גיאותרמי שמקורו בקידוחים באזור עמק החולה, ובזמנים מסוימים מגיע לכ-40 מעלות ויוצר בריכות שכשוך קטנות. הכניסה חינם והמקום הפך לאטרקציה מצולמת מאוד.',
+ winter:'⚠️ אני משאיר אותו כאן כדי שתדעו מה המצב, לא כהמלצה. שלוש בעיות: <strong>הצינור אינו פועל באופן קבוע</strong> — לפעמים חמים, לפעמים קרים, לפעמים אין זרימה כלל; <strong>השטח פרטי ויש שילוט שהמים אינם ראויים לרחצה</strong>, והרחצה באחריות המטייל; וקיימת הודעה על עבודות עפר שפגעו באזור המדרגה והמפלונים, עם המלצה להימנע מביקור עד הודעה חדשה.',
+ baby_t:'🚫 לא עם בת שנה. מים בטמפרטורה לא ידועה, קרקעית לא מוכרת, אין מלתחות, ו-5 מעלות בחוץ בדרך חזרה לרכב. אם בכל זאת — זה אירוע של הורה אחד, אחרי אימות באותו יום.',
+ src:'מדרשת הגולן · familytrips · 13TV'},
+// ===== ADDED: round 4 — עמק החולה =====
+{id:'agamon',name:'אגמון החולה — עונת העגורים',loc:'עמק החולה',cat:'nature',lat:33.1050,lng:35.5970,geo:'A',km:18.2,drive:39,indoor:'partial',kosher:null,baby:'great',stroller:true,
+ hours:'חנוכה 6–10.12: כניסה 06:30–16:00, יציאה עד 17:00 · רגיל א׳–ה׳ 08:00–16:30, ו׳ 06:30–16:00',fri:true,eve:false,insta:true,
+ tag:'⭐⭐ האטרקציה שהכי מתאימה לדצמבר — ופספסתי אותה',
+ why:'פארק צפרות של קק״ל בעמק החולה, עם מסלולי הליכה ואופניים, מרכז מבקרים וצפייה בעגורים בשיא הנדידה. דצמבר הוא שיא העונה. מחירים: מבוגר 35 ₪, ילד 21 ₪ מגיל 5 — כלומר <strong>בת שנה נכנסת חינם</strong>. אורך המסלול כ-8.5 ק״מ, ולכן שוכרים רכב חשמלי (לשעתיים) או אופניים. סיורי עגלת מסתור רתומה לטרקטור בתשלום נפרד: סיור יומי כשעה (מבוגר 60 ₪), סיור שקיעה כשעה ורבע (65 ₪), סיור זריחה כשעתיים (85 ₪) — כולם בהרשמה מראש.',
+ winter:'<strong>בדיוק בימים שלכם יש תוכנית חנוכה</strong>: שני עד חמישי, 7–10 בדצמבר, סיור רגלי ב-10:00 והצגות ב-11:00 וב-13:00. כלומר רביעי וחמישי שלכם בפנים. בחנוכה גם פותחים מוקדם, מ-06:30.',
+ baby_t:'הכי טוב מכל 69 המקומות ברשימה לגיל שנה: היא חינם, המסלול שטוח, והרכב החשמלי פותר את כל בעיית ההליכה. ⚠️ שתי בדיקות טלפוניות לפני: האם יש רכב חשמלי פנוי (בדף המחירון מופיע ש"רכב ל-2 אנשים לא זמין כרגע") והאם מותר להושיב תינוקת ברכב. עגלת המסתור פתוחה וקרה — פחות מתאימה.',
+ src:'קק״ל · agamon-hula.co.il · טיולי'},
+
+{id:'dubrovin',name:'חוות דוברובין',loc:'יסוד המעלה · עמק החולה',cat:'food',lat:33.0578,lng:35.5947,geo:'A',km:21.3,drive:45,indoor:'full',kosher:null,baby:'ok',stroller:true,
+ hours:'לבדוק והזמין מראש',fri:true,eve:true,rating:'4.4 · 19 חוות דעת (טריפאדוויזר)',
+ tag:'מסעדת שף בחווה — 800 מ׳ מאגמון החולה',
+ why:'מסעדת חווה ביסוד המעלה, המדורגת הגבוהה ביותר בסביבת אגמון החולה (4.4). התפריט קצר ומוגש בעיקרו כתפריט קבוע משפחתי. הביקורות מציינות לחמים חמים מתנור אבן ומטבלים טריים.',
+ winter:'זו הארוחה שמצדיקה את הנסיעה לעמק החולה: חצי קילומטר מהאגמון, כלומר אפשר לשלב בוקר באגמון וצהריים כאן בלי נסיעה נוספת.',
+ baby_t:'תפריט קבוע משפחתי פירושו שהאוכל מגיע מהר ובשפע — טוב איתה. שווה לשאול על כיסא תינוק בהזמנה.',
+ src:'טריפאדוויזר'},
+
+{id:'dag-al-dan',name:'דג על הדן',loc:'מחלף הגושרים · עמק החולה',cat:'food',lat:33.2175,lng:35.6350,geo:'A',km:13.4,drive:29,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'כל ימות השבוע מ-12:00 עד אחרון הסועדים',fri:true,eve:true,phone:'04-695-0225',
+ tag:'פורל טרי על מפגש הדן והחצבני',
+ why:'מסעדת דגים חלבית שפועלת מ-1986 על מפגש נחלי החצבני והדן, במבנה עץ ואבן שחלונותיו משקיפים על מי הנחל. מתמחה בגידול דגים, צלייה ועישון חם בשיטה מסורתית גלילית על עצי דובדבן וחרוב — דגי הפורל גדלים בחווה אקולוגית סמוכה ונדוגים באותו יום.',
+ winter:'הקרובה מבין מקומות עמק החולה — 29 דקות. דגים ועישון על עצי דובדבן ביום קר, ליד מים זורמים שבחורף בשיא העוצמה.',
+ baby_t:'מתחם גדול עם מים, ברבורים וטווסים מסביב — יש על מה להסתכל. פורל אפוי הוא מהדגים הנוחים להאכיל ממנו.',
+ src:'dagaldan.co.il · הפסגה'},
+
+{id:'agamon-market',name:'קפה נמרוד · אגמון מרקט',loc:'צומת כ״ח · כניסת אגמון החולה',cat:'cafe',lat:33.1050,lng:35.5970,geo:'A',km:18.2,drive:39,indoor:'full',kosher:null,baby:'great',stroller:true,
+ hours:'לבדוק לפני',fri:true,eve:false,phone:'04-812-9171',
+ tag:'בית קפה בכניסה לאגמון עצמו',
+ why:'בית קפה-מסעדה בגליליון מרקט בצומת כ״ח, ממש בכניסה לאגמון החולה: ארוחות בוקר, איטלקי, בשרים ודגים.',
+ winter:'הפתרון המעשי לשילוב עם האגמון — מקום מקורה להתחמם בו לפני או אחרי, בלי להוסיף נסיעה.',
+ baby_t:'ארוחת בוקר לפני הכניסה לאגמון, או החתלה והתחממות אחרי. זה התפקיד שלו.',
+ src:'ROL'}
+];
+
+const PACK = [
+ {g:'הקור של 1,070 מ׳',items:[
+  {id:'p1',t:'שכבת בסיס תרמית לכולם (כן, גם לכם) — בגולן בערב בגל קור זה לא מיותר'},
+  {id:'p2',t:'מעיל גשם עם קפוצ׳ון, לא רק מעיל חם — התחזית היא גשם לפרקים, לא קור יבש'},
+  {id:'p3',t:'כפפות וכובע לבת שנה + זוג רזרבי (יירטב תוך שעה)'},
+  {id:'p4',t:'שמיכה חמה לעגלה/מנשא + כיסוי גשם לעגלה'},
+ ]},
+ {g:'רגליים ובוץ',items:[
+  {id:'p5',t:'נעליים אטומות עם אחיזה טובה — אבני בזלת רטובות במבצר נמרוד ובבנטל מחליקות'},
+  {id:'p6',t:'זוג גרביים וזוג נעליים להחלפה לכל אחד, בשקית נפרדת ברכב'},
+  {id:'p7',t:'שקית/מגבת לרצפת הרכב — הבוץ בגולן אחרי גשם נכנס לכל מקום'},
+ ]},
+ {g:'התניידות עם בת שנה',items:[
+  {id:'p8',t:'מנשא — זה העיקר הפעם, לא העגלה. יער אודם, בנטל ונמרוד לא עובדים עם עגלה'},
+  {id:'p9',t:'עגלה נשארת ברכב לרחבות היקבים, חניוני הקיבוצים ותצפית מפל סער'},
+ ]},
+ {g:'אוכל, בריאות ושנ״צ',items:[
+  {id:'p10',t:'נשנושים מוכרים שלה + אוכל חם בתרמוס — שעות הפתיחה באזור מסתיימות מוקדם בחורף'},
+  {id:'p11',t:'תיק עזרה ראשונה + מדחום + מה שהיא לוקחת בדרך כלל — בתי מרקחת רחוקים מאל-רום'},
+  {id:'p12',t:'מכשיר אדים/חימום בחדר? לבדוק מול המקום לפני ההגעה. 1,070 מ׳ בלילה זה קר'},
+ ]},
+ {g:'לפני היציאה',items:[
+  {id:'p13',t:'הזמנת שולחן אחת לערב רביעי (הבוקרים / לפיצהל׳ה) והזמנה אחת ליקב (בהט / תל שיפון)'},
+  {id:'p14',t:'הורדת מפות הגולן לשימוש אופליין — בצפון הרמה יש אזורי מתים בקליטה'},
+ ]}
+];
+
+const DEFAULT_PLAN = {
+ wed:[
+  {id:'parchonit',track:'both',note:'10:30 · קפה ומאפה מקורה אחרי ההגעה — 8 דק׳'},
+  {id:'bahat',track:'B',note:'12:30 · פיצה מהטאבון וטעימת יין. תוכנית הגשם המרכזית'},
+  {id:'odem-forest',track:'A',note:'12:30 · רק אם לא יורד — הליכה קצרה ליד החניה, במנשא'},
+  {id:'habokrim',track:'both',note:'18:30 · ארוחת ערב 8 דק׳ מהמיטה. הזמינו מראש'}
+ ],
+ thu:[
+  {id:'saar',track:'both',note:'09:30 · הדבר הראשון. המפל בשיא זרימה, תצפית נגישה לעגלה'},
+  {id:'nimrod',track:'A',note:'10:45 · באותה נסיעה. דלגו אם ירד גשם בבוקר'},
+  {id:'mixto',track:'both',note:'12:30 · צהריים במג׳דל שמס — תפריט ילדים ונגישות'},
+  {id:'hermon',track:'A',note:'או במקום מג׳דל שמס: 10:00 חרמון למפלס התחתון, 20 דק׳ שלג. רק אם האתר פתוח'},
+  {id:'salon-bazelet',track:'both',note:'17:30 · ערב קרוב, פיצות ופיש אנד צ׳יפס עד 20:00'}
+ ],
+ fri:[
+  {id:'har-odem',track:'both',note:'10:00 · טעימה ביקב הגבוה בישראל, 4 דק׳. מקורה'},
+  {id:'kafka',track:'A',note:'או: 09:30 קפקה בשעל אם התבהר — שקשוקה ירוקה'},
+  {id:'moise',track:'both',note:'13:00 · בדרך הביתה — עגלת הקפה הטובה בארץ מול הכנרת, עד 14:00'}
+ ]
+};
+
+/* ============ STATE ============ */
+let cat='all', sel=null, onlyInsta=false;
+// ציון משוקלל: מדגם קטן נמשך לכיוון הממוצע, כדי ש-5.0 על חוות דעת אחת לא יעקוף 4.5 על 601
+const ratingVal = p => {
+  if(!p.rating) return -1;
+  const m=p.rating.match(/(\d\.\d)/); if(!m) return -1;
+  const score=parseFloat(m[1]);
+  const c=p.rating.match(/(\d+)\s*(?:חוות דעת|ביקורות)/);
+  const n=c?parseInt(c[1]):3;
+  return (score*n + 4.2*15)/(n+15);
+};
+let plan = JSON.parse(localStorage.getItem('golan_dec26_plan')||'null') || JSON.parse(JSON.stringify(DEFAULT_PLAN));
+let packed = JSON.parse(localStorage.getItem('golan_dec26_pack')||'{}');
+
+const byId = id => P.find(p=>p.id===id);
+const INDOOR_L = {full:{t:'🏠 מקורה ומחומם',c:'bg-emerald-50 text-emerald-800'},partial:{t:'⛱️ מקורה חלקית',c:'bg-amber-50 text-amber-800'},none:{t:'🌧️ בחוץ בלבד',c:'bg-sky-50 text-sky-800'}};
+const BABY_L = {great:{t:'👶 מצוין עם בת שנה',c:'bg-purple-50 text-purple-800'},ok:{t:'👶 אפשרי בזהירות',c:'bg-slate-100 text-slate-700'},evening:{t:'🍷 זוגי / ערב',c:'bg-rose-50 text-rose-800'}};
+
+/* ============ RENDER: CATS ============ */
+document.getElementById('cats').innerHTML = CATS.map(c=>
+ `<button data-c="${c.k}" class="catb shrink-0 px-3 py-2 rounded-xl text-[12px] sm:text-sm font-bold transition ${c.k==='all'?'tab-on':'bg-slate-100 hover:bg-slate-200 text-slate-700'}">${c.l}</button>`).join('');
+document.querySelectorAll('.catb').forEach(b=>b.addEventListener('click',()=>{
+  cat=b.dataset.c;
+  document.querySelectorAll('.catb').forEach(x=>{x.classList.remove('tab-on');x.classList.add('bg-slate-100','text-slate-700');});
+  b.classList.add('tab-on'); b.classList.remove('bg-slate-100','text-slate-700');
+  render();
+}));
+
+/* ============ RENDER: GRID ============ */
+function render(){
+  const maxD=+document.getElementById('f-drive').value;
+  const ind=document.getElementById('f-indoor').value;
+  const bb=document.getElementById('f-baby').value;
+  const day=document.getElementById('f-day').value;
+  const q=document.getElementById('f-q').value.trim().toLowerCase();
+  const sortBy=document.getElementById('f-sort').value;
+
+  const list=P.filter(p=>cat==='all'||p.cat===cat)
+   .filter(p=>p.drive<=maxD)
+   .filter(p=>ind==='all'||p.indoor===ind)
+   .filter(p=>{ if(bb==='all')return true; if(bb==='stroller')return p.stroller; return p.baby===bb; })
+   .filter(p=>{ if(day==='all')return true; if(day==='fri')return p.fri; return p.eve; })
+   .filter(p=>!q||[p.name,p.loc,p.why,p.tag,p.winter].join(' ').toLowerCase().includes(q))
+   .filter(p=>!onlyInsta||p.insta)
+   .sort((a,b)=> sortBy==='rating' ? (ratingVal(b)-ratingVal(a))||(a.drive-b.drive) : a.drive-b.drive);
+
+  document.getElementById('cnt-vis').textContent=list.length;
+  const g=document.getElementById('grid');
+  if(!list.length){ g.innerHTML=`<div class="col-span-full card rounded-2xl p-8 text-center"><p class="font-bold text-slate-700">אין התאמות לסינון הזה.</p><button onclick="resetF()" class="mt-3 px-4 py-2 bg-ink-800 text-white rounded-xl text-sm font-bold">הצג את כל 69 המקומות</button></div>`; return; }
+
+  if(mapReady) drawMarkers();
+  g.innerHTML=list.map(p=>{
+    const dColor = p.drive<=10?'bg-emerald-100 text-emerald-800':p.drive<=25?'bg-teal-100 text-teal-800':p.drive<=40?'bg-sky-100 text-sky-800':'bg-amber-100 text-amber-800';
+    return `<article class="card rounded-2xl p-4 sm:p-5 flex flex-col justify-between up hover:shadow-md transition">
+      <div>
+        <div class="flex flex-wrap items-center gap-1.5 mb-2">
+          <span class="text-[11px] font-extrabold px-2 py-1 rounded-full ${dColor}">🚗 ${p.drive} דק׳ · ${p.loc}</span>
+          <span class="text-[11px] font-bold px-2 py-1 rounded-full ${INDOOR_L[p.indoor].c}">${INDOOR_L[p.indoor].t}</span>
+        </div>
+        <h3 class="text-base sm:text-lg font-extrabold text-ink-900 leading-snug">${p.name}</h3>
+        <p class="text-[12px] font-bold text-frost-500 mt-0.5">${p.tag}</p>
+        ${p.rating?`<p class="text-[11px] font-bold text-amber-700 mt-1">★ ${p.rating}</p>`:''}
+        <p class="text-[13px] text-slate-600 mt-2 leading-relaxed">${p.why}</p>
+
+        <div class="mt-3 rounded-xl bg-frost-50 border border-frost-100 p-2.5 text-[12px] text-ink-800">
+          <strong>❄️ בדצמבר:</strong> ${p.winter}
+        </div>
+        <div class="mt-2 rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[12px] text-slate-700">
+          <strong>👶 עם בת שנה:</strong> ${p.baby_t}
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 mt-3">
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${BABY_L[p.baby].c}">${BABY_L[p.baby].t}</span>
+          ${p.kosher===true?'<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-800">כשר</span>':''}
+          ${p.kosher===false?'<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">לא כשר</span>':''}
+          ${p.stroller?'<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">עובד עם עגלה</span>':'<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-orange-50 text-orange-800">מנשא בלבד</span>'}
+          ${p.eve?'<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-800">פתוח בערב</span>':''}
+          ${p.insta?'<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-pink-50 text-pink-800">📱 כוכב Reels</span>':''}
+        </div>
+
+        <details class="mt-3 group">
+          <summary class="text-[12px] font-extrabold text-ink-700 flex items-center gap-1">שעות, טלפון ומקור <span class="text-slate-400 group-open:rotate-180 transition">▾</span></summary>
+          <div class="mt-2 text-[12px] text-slate-600 space-y-1 border-t border-slate-100 pt-2">
+            <p>🕒 ${p.hours}</p>
+            ${p.phone?`<p><a class="tap font-bold text-ink-800" href="tel:${p.phone.replace(/-/g,'')}">📞 ${p.phone}</a></p>`:''}
+            <p class="text-slate-400">מקור: ${p.src}</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+        <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.loc)}" target="_blank" rel="noopener" class="act-btn flex-1 text-center bg-slate-100 active:bg-slate-300 text-slate-800 font-bold rounded-xl text-[11px]">📍 Maps · שעות</a>
+        <a href="https://waze.com/ul?q=${encodeURIComponent(p.name+' '+p.loc)}" target="_blank" rel="noopener" class="act-btn px-4 bg-sky-50 active:bg-sky-200 text-sky-800 font-bold rounded-xl text-[11px]">Waze</a>
+        <button onclick="openDay('${p.id}')" class="act-btn px-4 bg-ink-800 active:bg-ink-600 text-white font-bold rounded-xl text-[11px]">+ ללו״ז</button>
+      </div>
+    </article>`;
+  }).join('');
+}
+
+function resetF(){
+  cat='all';
+  document.getElementById('f-drive').value='99';
+  document.getElementById('f-indoor').value='all';
+  document.getElementById('f-baby').value='all';
+  document.getElementById('f-day').value='all';
+  document.getElementById('f-q').value='';
+  document.getElementById('f-sort').value='drive';
+  onlyInsta=false;
+  document.querySelectorAll('.catb').forEach(x=>{x.classList.remove('tab-on');x.classList.add('bg-slate-100','text-slate-700');});
+  const a=document.querySelector('.catb[data-c="all"]'); a.classList.add('tab-on'); a.classList.remove('bg-slate-100','text-slate-700');
+  render();
+}
+function quick(kind){
+  resetF();
+  if(kind==='rated'){ document.getElementById('f-sort').value='rating'; toast('ממוין לפי דירוג ⭐'); }
+  if(kind==='insta'){ onlyInsta=true; toast('רק המקומות שחוזרים בתוכן של הגולן 📱'); }
+  if(kind==='rain'){ document.getElementById('f-indoor').value='full'; toast('מציג רק מקומות מקורים ומחוממים ❄️'); }
+  if(kind==='near'){ document.getElementById('f-drive').value='16'; toast('רק עד 16 דקות מאל-רום 📍'); }
+  if(false){ cat='food'; document.querySelectorAll('.catb').forEach(x=>{x.classList.remove('tab-on');x.classList.add('bg-slate-100','text-slate-700');});
+    const b=document.querySelector('.catb[data-c="food"]'); b.classList.add('tab-on'); b.classList.remove('bg-slate-100','text-slate-700'); toast('מסעדות — שימו לב לדירוגים ⭐'); }
+  render();
+}
+
+/* ============ PLAN ============ */
+const TRACK = {A:{t:'A · אם יבש',c:'bg-emerald-100 text-emerald-800'},B:{t:'B · אם גשם/שלג',c:'bg-frost-100 text-ink-800'},both:{t:'בכל מקרה',c:'bg-slate-200 text-slate-700'}};
+function savePlan(){ localStorage.setItem('golan_dec26_plan',JSON.stringify(plan)); renderPlan(); }
+function renderPlan(){
+  let total=0;
+  ['wed','thu','fri'].forEach(d=>{
+    const box=document.getElementById('d-'+d), items=plan[d]||[];
+    total+=items.length;
+    if(!items.length){ box.innerHTML=`<div class="border-2 border-dashed border-slate-200 rounded-xl p-6 text-center text-[12px] text-slate-400">אין עצירות ביום הזה.<br>הוסיפו מהסייר.</div>`; return; }
+    box.innerHTML=items.map((it,i)=>{
+      const p=it.id?byId(it.id):null, title=p?p.name:it.title;
+      const sub=p?`${p.loc} · ${p.drive} דק׳ · ${INDOOR_L[p.indoor].t}`:'עצירה אישית';
+      const tr=TRACK[it.track||'both'];
+      return `<div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2 up">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded ${tr.c}">${tr.t}</span>
+            <h4 class="font-extrabold text-[13px] text-ink-900 mt-1 leading-snug">${title}</h4>
+            <span class="text-[10px] text-slate-500">${sub}</span>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            ${i>0?`<button onclick="mv('${d}',${i},-1)" class="mini-btn bg-white border border-slate-200 rounded-lg text-slate-500 text-[11px] active:bg-slate-100">▲</button>`:''}
+            ${i<items.length-1?`<button onclick="mv('${d}',${i},1)" class="mini-btn bg-white border border-slate-200 rounded-lg text-slate-500 text-[11px] active:bg-slate-100">▼</button>`:''}
+            <button onclick="rm('${d}',${i})" class="mini-btn bg-white border border-slate-200 rounded-lg text-rose-500 text-[12px] font-bold active:bg-rose-50">✕</button>
+          </div>
+        </div>
+        ${it.note?`<p class="text-[11px] bg-white px-2 py-1.5 rounded-lg border border-slate-100 text-slate-600">${it.note}</p>`:''}
+        ${p?`<div class="flex gap-2 pt-0.5">
+          <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.loc)}" target="_blank" rel="noopener" class="tap text-[11px] font-bold text-slate-600">📍 אימות שעות</a>
+          <span class="text-slate-300">|</span>
+          <a href="https://waze.com/ul?q=${encodeURIComponent(p.name+' '+p.loc)}" target="_blank" rel="noopener" class="tap text-[11px] font-bold text-sky-700">🚗 Waze</a>
+          ${p.phone?`<span class="text-slate-300">|</span><a href="tel:${p.phone.replace(/-/g,'')}" class="tap text-[11px] font-bold text-emerald-700">📞 ${p.phone}</a>`:''}
+        </div>`:''}
+      </div>`;
+    }).join('');
+  });
+  document.getElementById('cnt-plan').textContent=total;
+  document.getElementById('mcnt-plan').textContent=total;
+}
+function openDay(id){ sel=id; document.getElementById('m-name').textContent='הוספת "'+byId(id).name+'"'; document.getElementById('m-note').value=''; const m=document.getElementById('m-day'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeDay(){ const m=document.getElementById('m-day'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function confirmAdd(){ if(!sel)return; const d=document.getElementById('m-dsel').value; plan[d].push({id:sel,track:document.getElementById('m-track').value,note:document.getElementById('m-note').value.trim()}); savePlan(); closeDay(); go('plan'); toast('נוסף ללו״ז ✓'); }
+function openCustom(){ document.getElementById('c-title').value=''; document.getElementById('c-note').value=''; const m=document.getElementById('m-custom'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeCustom(){ const m=document.getElementById('m-custom'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function confirmCustom(){ const t=document.getElementById('c-title').value.trim(); if(!t){toast('צריך שם לעצירה');return;} plan[document.getElementById('c-dsel').value].push({title:t,track:'both',note:document.getElementById('c-note').value.trim()}); savePlan(); closeCustom(); toast('העצירה נוספה ✓'); }
+function rm(d,i){ plan[d].splice(i,1); savePlan(); }
+function mv(d,i,dir){ const a=plan[d],j=i+dir; [a[i],a[j]]=[a[j],a[i]]; savePlan(); }
+function loadDefault(){ plan=JSON.parse(JSON.stringify(DEFAULT_PLAN)); savePlan(); toast('המסלול המומלץ שוחזר ✨'); }
+
+function toWA(){
+  const names={wed:'📅 *רביעי 9.12* — גשם וקור, טווח 10 דק׳',thu:'📅 *חמישי 10.12* — היום הגדול',fri:'📅 *שישי 11.12* — חלון 9:00–13:00'};
+  let t='❄️ *הגולן בדצמבר — אל-רום 9–11.12*\n👫 זוג + בת שנה\n\n';
+  ['wed','thu','fri'].forEach(d=>{
+    t+=names[d]+'\n';
+    const it=plan[d]||[];
+    if(!it.length) t+='• מנוחה בקיבוץ\n';
+    else it.forEach(x=>{ const p=x.id?byId(x.id):null; const tr=x.track==='A'?'[יבש] ':x.track==='B'?'[גשם] ':'';
+      t+= p?`• ${tr}*${p.name}* (${p.loc}, ${p.drive} דק׳)${x.note?' — '+x.note:''}\n` : `• ${tr}*${x.title}*${x.note?' — '+x.note:''}\n`; });
+    t+='\n';
+  });
+  t+='⚠️ לאמת שעות ב-Maps/טלפון בבוקר — בחורף בגולן זה משתנה.';
+  // העתקה: קודם ה-API המודרני, ואם הוא נחסם — נפילה לשיטה הישנה
+  copyText(t);
+  // חייב לקרות באותו tick של הנגיעה, אחרת ספארי באייפון חוסם את החלון
+  const waUrl='https://wa.me/?text='+encodeURIComponent(t);
+  const w=window.open(waUrl,'_blank');
+  if(!w) location.href=waUrl;
+}
+
+/* ============ PACK ============ */
+function renderPack(){
+  let done=0, all=0;
+  document.getElementById('pack').innerHTML=PACK.map(sec=>{
+    const rows=sec.items.map(it=>{
+      all++; const on=!!packed[it.id]; if(on)done++;
+      return `<label class="flex items-start gap-3 p-3 rounded-xl border ${on?'bg-emerald-50/70 border-emerald-200':'bg-slate-50 border-slate-200 hover:border-emerald-300'} cursor-pointer transition">
+        <input type="checkbox" ${on?'checked':''} onchange="tog('${it.id}')" class="chk mt-0.5 accent-emerald-700 rounded shrink-0">
+        <span class="text-[13px] leading-snug ${on?'line-through text-slate-400':'text-slate-800 font-medium'}">${it.t}</span></label>`;
+    }).join('');
+    return `<div><h3 class="text-[12px] font-extrabold text-frost-500 uppercase tracking-wide mb-2">${sec.g}</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${rows}</div></div>`;
+  }).join('');
+  const pct=Math.round(done/all*100);
+  document.getElementById('pack-label').textContent=`${done}/${all}`;
+  document.getElementById('pack-bar').style.width=pct+'%';
+  document.getElementById('cnt-pack').textContent=`${done}/${all}`;
+}
+function tog(id){ packed[id]=!packed[id]; localStorage.setItem('golan_dec26_pack',JSON.stringify(packed)); renderPack(); }
+
+
+/* ============ MAP ============ */
+const BASE={lat:33.17944,lng:35.77139,name:'קיבוץ אל-רום — הבסיס'};
+const CATC={food:'#dc2626',cafe:'#b45309',winery:'#7e22ce',indoor:'#0f766e',nature:'#15803d',snow:'#0284c7'};
+let map=null,layer=null,meMarker=null,meCircle=null,mapReady=false,tilesOk=false;
+
+function visiblePlaces(){
+  const maxD=+document.getElementById('f-drive').value;
+  const ind=document.getElementById('f-indoor').value;
+  const bb=document.getElementById('f-baby').value;
+  const day=document.getElementById('f-day').value;
+  const q=document.getElementById('f-q').value.trim().toLowerCase();
+  return P.filter(p=>cat==='all'||p.cat===cat)
+   .filter(p=>p.drive<=maxD)
+   .filter(p=>ind==='all'||p.indoor===ind)
+   .filter(p=>{ if(bb==='all')return true; if(bb==='stroller')return p.stroller; return p.baby===bb; })
+   .filter(p=>{ if(day==='all')return true; if(day==='fri')return p.fri; return p.eve; })
+   .filter(p=>!q||[p.name,p.loc,p.why,p.tag,p.winter].join(' ').toLowerCase().includes(q))
+   .filter(p=>!onlyInsta||p.insta);
+}
+function kmBetween(a,b){
+  const R=6371,r=Math.PI/180;
+  const x=0.5-Math.cos((b.lat-a.lat)*r)/2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*(1-Math.cos((b.lng-a.lng)*r))/2;
+  return 2*R*Math.asin(Math.sqrt(x));
+}
+function pinIcon(p){
+  const c=CATC[p.cat]||'#334155';
+  const dash=p.geo==='A'?'stroke-dasharray="2 2"':'';
+  return L.divIcon({className:'',iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-12],
+    html:`<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="${c}" fill-opacity=".92" stroke="#fff" stroke-width="2.5" ${dash}/>${p.insta?'<circle cx="21" cy="5" r="4" fill="#ec4899" stroke="#fff" stroke-width="1.5"/>':''}</svg>`});
+}
+function popupHtml(p){
+  const wz=`https://waze.com/ul?q=${encodeURIComponent(p.name+' '+p.loc)}`;
+  const gm=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+' '+p.loc)}`;
+  return `<div dir="rtl" style="min-width:210px;font-family:Heebo,sans-serif">
+    <div style="font-weight:800;font-size:14px;color:#0b1220;line-height:1.25">${p.name}</div>
+    <div style="font-size:11px;color:#3f7fb0;font-weight:700;margin-top:2px">${p.tag}</div>
+    <div style="font-size:11px;color:#475569;margin-top:5px">🚗 ${p.drive} דק׳ · ${p.km} ק״מ · ${p.loc}</div>
+    <div style="font-size:11px;color:#475569">${INDOOR_L[p.indoor].t} · ${BABY_L[p.baby].t}</div>
+    ${p.rating?`<div style="font-size:11px;color:#b45309;font-weight:700;margin-top:3px">★ ${p.rating}</div>`:''}
+    <div style="font-size:11px;color:#475569;margin-top:5px">🕒 ${p.hours}</div>
+    ${p.geo==='A'?'<div style="font-size:10px;color:#9a3412;margin-top:4px">⚠️ מיקום משוער ברמת האזור</div>':''}
+    <div style="display:flex;gap:5px;margin-top:9px;flex-wrap:wrap">
+      <a href="${wz}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#e0f2fe;color:#075985;font-weight:800;font-size:11px;padding:9px 8px;border-radius:9px;text-decoration:none">Waze</a>
+      <a href="${gm}" target="_blank" rel="noopener" style="flex:1;text-align:center;background:#f1f5f9;color:#1e293b;font-weight:800;font-size:11px;padding:9px 8px;border-radius:9px;text-decoration:none">Maps</a>
+      <button onclick="openDay('${p.id}')" style="flex:1;background:#131c2e;color:#fff;font-weight:800;font-size:11px;padding:9px 8px;border-radius:9px;border:0">+ ללו״ז</button>
+    </div></div>`;
+}
+function initMap(){
+  if(mapReady||typeof L==='undefined') return;
+  map=L.map('map',{scrollWheelZoom:false,tap:true}).setView([33.12,35.74],11);
+  const tiles=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {maxZoom:17,attribution:'&copy; OpenStreetMap'});
+  tiles.on('tileload',()=>{tilesOk=true;});
+  tiles.on('tileerror',()=>{ if(!tilesOk) noTiles(); });
+  tiles.addTo(map);
+  setTimeout(()=>{ if(!tilesOk) noTiles(); },6000);
+  layer=L.layerGroup().addTo(map);
+  L.marker([BASE.lat,BASE.lng],{icon:L.divIcon({className:'',iconSize:[34,34],iconAnchor:[17,17],
+    html:'<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="#0b1220" stroke="#fff" stroke-width="3"/><text x="17" y="22" font-size="14" text-anchor="middle" fill="#fff">🏠</text></svg>'})})
+    .addTo(map).bindPopup('<div dir="rtl" style="font-weight:800;font-family:Heebo">🏠 קיבוץ אל-רום<br><span style="font-weight:400;font-size:12px;color:#475569">בסיס הלינה · 1,070 מ׳</span></div>');
+  mapReady=true; drawMarkers();
+}
+function noTiles(){
+  const el=document.getElementById('map');
+  if(el.querySelector('.tilefail')) return;
+  const n=document.createElement('div');
+  n.className='tilefail';
+  n.style.cssText='position:absolute;z-index:500;top:8px;left:8px;right:8px;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;font-size:12px;font-weight:600;padding:8px 10px;border-radius:10px;text-align:center';
+  n.textContent='רקע המפה לא נטען (אין רשת?) — הפינים והמרחקים עדיין עובדים, והניווט בכפתורי Waze.';
+  el.appendChild(n);
+}
+function drawMarkers(){
+  if(!mapReady) return;
+  layer.clearLayers();
+  const list=visiblePlaces();
+  list.forEach(p=>L.marker([p.lat,p.lng],{icon:pinIcon(p)}).addTo(layer).bindPopup(popupHtml(p)));
+  document.getElementById('geo-v-count').textContent=P.filter(p=>p.geo==='V').length;
+  document.getElementById('geo-a-count').textContent=P.filter(p=>p.geo==='A').length;
+  fitAll();
+}
+function fitAll(){
+  if(!mapReady) return;
+  const list=visiblePlaces();
+  const pts=[[BASE.lat,BASE.lng],...list.map(p=>[p.lat,p.lng])];
+  if(meMarker) pts.push([meMarker.getLatLng().lat,meMarker.getLatLng().lng]);
+  map.fitBounds(L.latLngBounds(pts).pad(0.12));
+}
+function geoMsg(html,tone){
+  const b=document.getElementById('geo-status');
+  const c={ok:'bg-emerald-50 border-emerald-200 text-emerald-900',
+           warn:'bg-amber-50 border-amber-200 text-amber-900',
+           err:'bg-rose-50 border-rose-200 text-rose-900'}[tone];
+  b.className='card rounded-2xl p-3.5 text-[13px] border '+c;
+  b.innerHTML=html; b.classList.remove('hidden');
+}
+function locateMe(){
+  if(!mapReady){ toast('המפה עוד נטענת…'); return; }
+  if(!navigator.geolocation){ geoMsg('הדפדפן הזה לא תומך באיתור מיקום.','err'); return; }
+  const btn=document.getElementById('btn-geo');
+  btn.textContent='⏳ מאתר…';
+  geoMsg('מבקש הרשאת מיקום… באייפון צריך לאשר בחלונית של ספארי.','warn');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    btn.textContent='📍 המיקום שלי';
+    const {latitude:lat,longitude:lng,accuracy:acc}=pos.coords;
+    if(meMarker) map.removeLayer(meMarker);
+    if(meCircle) map.removeLayer(meCircle);
+    meCircle=L.circle([lat,lng],{radius:Math.max(acc,30),color:'#2563eb',weight:1,fillColor:'#3b82f6',fillOpacity:.12}).addTo(map);
+    meMarker=L.marker([lat,lng],{icon:L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],
+      html:'<svg width="22" height="22"><circle cx="11" cy="11" r="7" fill="#2563eb" stroke="#fff" stroke-width="3"/></svg>'})}).addTo(map).bindPopup('<div dir="rtl" style="font-weight:800;font-family:Heebo">אתם כאן</div>');
+    const d=kmBetween({lat,lng},BASE);
+    geoMsg(`✅ המיקום נמצא (דיוק ±${Math.round(acc)} מ׳). המרחק האווירי לאל-רום: <strong>${d.toFixed(1)} ק״מ</strong>.`,'ok');
+    showNearest({lat,lng});
+    map.setView([lat,lng],13);
+  },err=>{
+    btn.textContent='📍 המיקום שלי';
+    const m={1:'דחיתם את בקשת המיקום. באייפון: הגדרות ← ספארי ← מיקום, או לחיצה על אייקון ה-AA בשורת הכתובת ← הגדרות אתר.',
+             2:'לא הצלחתי לקבוע מיקום — קליטה חלשה. בגולן זה קורה; נסו שוב בחוץ או ליד חלון.',
+             3:'הבקשה לקחה יותר מדי זמן. נסו שוב.'}[err.code]||'איתור המיקום נכשל.';
+    geoMsg('⚠️ '+m,'err');
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+function showNearest(me){
+  const rows=visiblePlaces().map(p=>({p,d:kmBetween(me,p)})).sort((a,b)=>a.d-b.d).slice(0,6);
+  document.getElementById('near-rows').innerHTML=rows.map(r=>`
+    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+      <div class="min-w-0">
+        <p class="font-extrabold text-[13px] text-ink-900 truncate">${r.p.name}</p>
+        <p class="text-[11px] text-slate-500">${r.p.loc} · ${INDOOR_L[r.p.indoor].t}</p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-[11px] font-extrabold bg-emerald-100 text-emerald-800 px-2 py-1 rounded-lg">${r.d.toFixed(1)} ק״מ</span>
+        <a href="https://waze.com/ul?q=${encodeURIComponent(r.p.name+' '+r.p.loc)}" target="_blank" rel="noopener" class="mini-btn bg-sky-50 text-sky-800 rounded-lg text-[11px] font-bold px-2">Waze</a>
+      </div>
+    </div>`).join('');
+  document.getElementById('near-list').classList.remove('hidden');
+}
+
+/* ============ NAV ============ */
+function go(v){
+  ['brief','explore','map','plan','reels','pack','live'].forEach(x=>{
+    document.getElementById('view-'+x).classList.toggle('hidden',x!==v);
+    const b=document.getElementById('nav-'+x);
+    if(b) b.className='nav-btn px-3.5 py-2 rounded-xl font-bold text-xs transition '+(x===v?'bg-white text-ink-900':'bg-white/10 text-white hover:bg-white/20');
+    const m=document.getElementById('mnav-'+x);
+    if(m) m.className='mnav flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl relative '+(x===v?'text-ink-900 font-extrabold':'text-slate-500 font-medium');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='map'){ initMap(); if(mapReady){ setTimeout(()=>{map.invalidateSize(); drawMarkers();},120); } }
+}
+function copyText(t){
+  const legacy=()=>{ const ta=document.createElement('textarea'); ta.value=t;
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.setAttribute('readonly','');
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,t.length);
+    let ok=false; try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta); toast(ok?'הועתק! פותח וואטסאפ 📋':'פותח וואטסאפ…'); };
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(()=>toast('הועתק! פותח וואטסאפ 📋'),legacy);
+    } else legacy();
+  }catch(e){ legacy(); }
+}
+function toast(msg){
+  const c=document.getElementById('toasts'), e=document.createElement('div');
+  e.className='bg-ink-900 text-white text-[13px] font-semibold px-4 py-2.5 rounded-2xl shadow-xl text-center up';
+  e.textContent=msg; c.appendChild(e);
+  setTimeout(()=>{e.style.opacity='0';e.style.transition='opacity .25s';setTimeout(()=>e.remove(),250);},2300);
+}
+
+// המסננים המתקדמים פתוחים תמיד בדסקטופ, מקופלים בטלפון
+const advf=document.getElementById('advf');
+const syncAdv=()=>{ if(window.innerWidth>=768) advf.open=true; };
+syncAdv(); window.addEventListener('resize',syncAdv);
+['f-drive','f-indoor','f-baby','f-day','f-sort'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+document.getElementById('f-q').addEventListener('input',render);
+document.getElementById('cnt-all').textContent=P.length;
+
+function renderRates(){
+  const rows=P.filter(p=>p.rating).map(p=>{
+    const m=p.rating.match(/(\d\.\d)/), score=m?m[1]:'—';
+    const c=p.rating.match(/(\d+)\s*חוות דעת/), cnt=c?c[1]:'—';
+    const srcm=p.rating.match(/\(([^)]+)\)/), src=srcm?srcm[1]:(p.rating.includes('גוגל')?'Google':'—');
+    return {p,score:parseFloat(score)||0,scoreT:score,cnt:parseInt(cnt)||0,cntT:cnt,src};
+  }).sort((a,b)=>ratingVal(b.p)-ratingVal(a.p));
+  document.getElementById('rate-rows').innerHTML=rows.map(r=>{
+    const strong=r.cnt>=100, med=r.cnt>=20&&r.cnt<100;
+    const badge= strong?'<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">מדגם חזק</span>'
+               : med?'<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">בינוני</span>'
+               :'<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">מדגם קטן</span>';
+    return `<tr class="hover:bg-slate-50">
+      <td class="py-2 pl-2 font-bold text-ink-900">${r.p.name}</td>
+      <td class="py-2 text-slate-600">${r.p.loc}</td>
+      <td class="py-2 font-extrabold ${r.score>=4.6?'text-emerald-700':'text-slate-700'}">★ ${r.scoreT}</td>
+      <td class="py-2 text-slate-600">${r.cntT} ${badge}<br><span class="text-[10px] text-slate-400">${r.src}</span></td>
+      <td class="py-2 text-slate-600">${r.p.drive} דק׳</td>
+    </tr>`;
+  }).join('');
+}
+render(); renderPlan(); renderPack(); renderRates(); go('brief');
+</script>
 </body>
 </html>
